@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { verifyOtp } from '../../services/auth.service';
+import { useAuthStore } from '../../stores/auth.store';
+
+// Tela de verificação do código OTP recebido por email.
+// O email é passado como parâmetro de rota pela tela de login.
+// Após verificação bem-sucedida, o onAuthStateChange no _layout.tsx
+// detecta a nova sessão e redireciona para (tabs)/home automaticamente.
+export default function VerifyScreen() {
+  const { email } = useLocalSearchParams<{ email: string }>();
+  const { setToken } = useAuthStore();
+  const router = useRouter();
+  const [code, setCode] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleVerify = async () => {
+    const trimmedCode = code.trim();
+
+    if (!trimmedCode || trimmedCode.length < 6) {
+      Alert.alert('Código inválido', 'Informe o código de 6 dígitos do email.');
+      return;
+    }
+
+    if (!email) {
+      Alert.alert('Erro', 'Email não encontrado. Volte e tente novamente.');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const session = await verifyOtp(email, trimmedCode);
+      // Atualizar o store com o token — o useEffect de onAuthStateChange
+      // no _layout.tsx também será disparado e fará o redirect
+      setToken(session.access_token);
+    } catch (error) {
+      Alert.alert(
+        'Código inválido',
+        (error as Error).message ?? 'Verifique o código e tente novamente.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Verifique seu email</Text>
+      <Text style={styles.subtitle}>
+        Enviamos um código de 6 dígitos para{'\n'}
+        <Text style={styles.email}>{email}</Text>
+      </Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="000000"
+        value={code}
+        onChangeText={setCode}
+        keyboardType="number-pad"
+        maxLength={6}
+        editable={!isLoading}
+      />
+
+      <TouchableOpacity
+        style={[styles.button, isLoading && styles.buttonDisabled]}
+        onPress={handleVerify}
+        disabled={isLoading}
+      >
+        {isLoading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.buttonText}>Confirmar código</Text>
+        )}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={() => router.back()}
+        disabled={isLoading}
+      >
+        <Text style={styles.backButtonText}>Voltar para login</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
+    marginBottom: 32,
+  },
+  email: {
+    fontWeight: '600',
+    color: '#333',
+  },
+  input: {
+    width: '100%',
+    height: 56,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    fontSize: 24,
+    textAlign: 'center',
+    letterSpacing: 8,
+    marginBottom: 16,
+  },
+  button: {
+    width: '100%',
+    height: 48,
+    backgroundColor: '#2563EB',
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  backButton: {
+    marginTop: 16,
+    alignItems: 'center',
+  },
+  backButtonText: {
+    color: '#2563EB',
+    fontSize: 16,
+  },
+});
