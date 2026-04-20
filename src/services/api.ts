@@ -1,9 +1,8 @@
 import axios from 'axios';
 import { BASE_URL } from '../constants/api';
+import { supabase } from '../config/supabase';
 
 // Instância axios centralizada para todas as chamadas ao backend.
-// Interceptors de auth e tratamento de erro 401 serão implementados na Etapa 02,
-// após integração com Supabase Auth.
 const api = axios.create({
   baseURL: BASE_URL,
   headers: {
@@ -11,20 +10,35 @@ const api = axios.create({
   },
 });
 
-// Interceptor de request: injetará o token JWT do Supabase.
-// TODO Etapa 02: obter sessão do Supabase e adicionar Authorization header.
+// Interceptor de request: injeta token JWT do Supabase em todas as requests.
 api.interceptors.request.use(
-  (config) => {
+  async (config) => {
+    // Obtém a sessão atual do Supabase SDK.
+    // O SDK gerencia refresh de token automaticamente via SecureStore.
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
     return config;
   },
   (error) => Promise.reject(error),
 );
 
-// Interceptor de response: tratará erros globais da API.
-// TODO Etapa 02: tratar 401 redirecionando para tela de login.
+// Interceptor de response: trata erros globais da API.
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(error),
+  async (error) => {
+    // Token expirado ou inválido — encerrar sessão e redirecionar para login.
+    // O redirecionamento real é feito pelo _layout.tsx via onAuthStateChange.
+    if (error.response?.status === 401) {
+      await supabase.auth.signOut();
+    }
+
+    return Promise.reject(error);
+  },
 );
 
 export default api;
