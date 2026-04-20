@@ -30,8 +30,12 @@
     "plugins": [
       [
         "expo-router",
-        { "root": "src" }
-      ]
+        {
+          "root": "src"
+        }
+      ],
+      "expo-secure-store",
+      "expo-web-browser"
     ]
   }
 }
