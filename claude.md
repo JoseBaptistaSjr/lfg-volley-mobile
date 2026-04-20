@@ -1,8 +1,8 @@
-# LFG Volley — Mobile (Expo)
+# Falta 1 — Mobile (Expo)
 
 ## Visão do Produto
 
-App mobile de matchmaking (LFG) para vôlei amador. Conecta jogadores a partidas próximas com avaliação de skill e conduta. Ciclo core: **Encontrar → Entrar → Jogar → Avaliar → Repetir.**
+App mobile de matchmaking para vôlei amador. Conecta jogadores a partidas próximas com avaliação de skill e conduta. Ciclo core: **Encontrar → Entrar → Jogar → Avaliar → Repetir.**
 
 ## Stack
 
