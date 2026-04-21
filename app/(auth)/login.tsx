@@ -9,7 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { sendMagicLink } from '../../services/auth.service';
+import { sendMagicLink } from '../../src/services/auth.service';
 
 // Tela de login via Magic Link (OTP por email).
 // Após envio, redireciona para a tela de verificação do código.

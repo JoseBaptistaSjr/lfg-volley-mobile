@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 
 // Layout das tabs principais. Ícones reais serão adicionados na Etapa 11.
+// Expo Router infere as tabs automaticamente pela estrutura de arquivos.
 export default function TabsLayout() {
   return (
     <Tabs>

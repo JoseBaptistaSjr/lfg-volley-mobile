@@ -28,12 +28,6 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      [
-        "expo-router",
-        {
-          "root": "src"
-        }
-      ],
       "expo-secure-store",
       "expo-web-browser"
     ]

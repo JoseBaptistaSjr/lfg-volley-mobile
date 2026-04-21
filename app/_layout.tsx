@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
-import { useAuthStore } from '../stores/auth.store';
-import { supabase } from '../config/supabase';
+import { useAuthStore } from '../src/stores/auth.store';
+import { supabase } from '../src/config/supabase';
 
 // Layout raiz da aplicação.
 // Gerencia redirecionamento baseado em estado de autenticação:

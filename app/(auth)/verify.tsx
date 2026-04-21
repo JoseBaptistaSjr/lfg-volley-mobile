@@ -9,8 +9,8 @@ import {
   Alert,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { verifyOtp } from '../../services/auth.service';
-import { useAuthStore } from '../../stores/auth.store';
+import { verifyOtp } from '../../src/services/auth.service';
+import { useAuthStore } from '../../src/stores/auth.store';
 
 // Tela de verificação do código OTP recebido por email.
 // O email é passado como parâmetro de rota pela tela de login.
