@@ -26,8 +26,8 @@ export default function VerifyScreen() {
   const handleVerify = async () => {
     const trimmedCode = code.trim();
 
-    if (!trimmedCode || trimmedCode.length < 6) {
-      Alert.alert('Código inválido', 'Informe o código de 6 dígitos do email.');
+    if (!trimmedCode || trimmedCode.length < 8) {
+      Alert.alert('Código inválido', 'Informe o código de 8 dígitos do email.');
       return;
     }
 
@@ -57,17 +57,17 @@ export default function VerifyScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Verifique seu email</Text>
       <Text style={styles.subtitle}>
-        Enviamos um código de 6 dígitos para{'\n'}
+        Enviamos um código de 8 dígitos para{'\n'}
         <Text style={styles.email}>{email}</Text>
       </Text>
 
       <TextInput
         style={styles.input}
-        placeholder="000000"
+        placeholder="00000000"
         value={code}
         onChangeText={setCode}
         keyboardType="number-pad"
-        maxLength={6}
+        maxLength={8}
         editable={!isLoading}
       />
 
