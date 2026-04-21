@@ -1,4 +1,4 @@
-# Decisões Técnicas — LFG Volley
+# Decisões Técnicas — Falta 1
 
 Registro de todas as decisões arquiteturais e de produto tomadas durante o planejamento.
 Formato: decisão, alternativas consideradas, justificativa e data.
@@ -200,3 +200,17 @@ O Sonnet deve fazer as duas etapas em sequência na mesma resposta — rascunho 
 **Justificativa**: Opus é caro em tokens — reservar pra decisões de alto impacto. Sonnet é eficiente pra gerar prompts padronizados. A etapa de refinamento substitui o fluxo anterior de usar Gemini + Claude para gerar e refinar. Sonnet consegue fazer ambos com qualidade desde que seja instruído explicitamente a revisar. Claude Code executa melhor com instruções estruturadas e contexto claro (claude.md). Uma etapa por vez evita outputs incompletos e facilita review.
 
 **Data**: 2025-04-17
+
+---
+
+## DT-013 — Validação de JWT via Supabase SDK (não local)
+
+**Decisão**: Usar `supabase.auth.getUser(token)` do SDK oficial ao invés de verificação local com `jsonwebtoken` + `SUPABASE_JWT_SECRET`.
+
+**Alternativas consideradas**:
+- Verificação local com `jsonwebtoken` + HS256 secret: Sem chamada de rede, mais rápido (~1ms). Mas depende do JWT Secret legado que o Supabase está descontinuando em favor de JWT Signing Keys assimétricas.
+- Verificação local com JWKS (chaves públicas): Possível com `jose` ou `jwks-rsa`, mas adiciona complexidade de cache de chaves e rotação.
+
+**Justificativa**: O Supabase migrou pra JWT Signing Keys assimétricas. O secret legado ainda funciona mas está em processo de descontinuação. Usar `supabase.auth.getUser()` é a abordagem recomendada pela documentação oficial, funciona automaticamente com qualquer esquema de signing, e simplifica o guard (sem dependência extra). A latência adicional (~100ms por request) é aceitável pro MVP. Se virar gargalo no futuro, cache de sessão com TTL curto resolve.
+
+**Data**: 2025-04-19
