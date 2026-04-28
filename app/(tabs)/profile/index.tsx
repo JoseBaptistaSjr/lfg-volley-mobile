@@ -1,18 +1,152 @@
-import { View, Text, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Alert,
+} from 'react-native';
+import { useAuthStore } from '../../../src/stores/auth.store';
+import { LEVEL_LABELS, POSITION_LABELS } from '../../../src/constants/labels';
 
-// Placeholder — perfil do jogador. Implementação na Etapa 03.
+// Formata array de posições para exibição em PT-BR.
+// Ex: ['setter', 'libero'] → 'Levantador, Líbero'
+function formatPositions(positions: string[] | null): string {
+  if (!positions || positions.length === 0) return '—';
+  return positions
+    .map((p) => POSITION_LABELS[p] ?? p)
+    .join(', ');
+}
+
+// Formata nível para exibição em PT-BR.
+function formatLevel(level: string | null): string {
+  if (!level) return '—';
+  return LEVEL_LABELS[level] ?? level;
+}
+
+// Tela de perfil do jogador.
+// Exibe dados do store — sem chamada de rede adicional.
 export default function ProfileScreen() {
+  const { user, logout } = useAuthStore();
+
+  const handleEditProfile = () => {
+    Alert.alert('Em breve', 'Edição de perfil estará disponível em breve.');
+  };
+
+  const handleLogout = async () => {
+    Alert.alert('Sair', 'Deseja encerrar sua sessão?', [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Sair',
+        style: 'destructive',
+        onPress: async () => {
+          await logout();
+        },
+      },
+    ]);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Perfil</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.name}>{user?.name ?? '—'}</Text>
+      <Text style={styles.email}>{user?.email ?? '—'}</Text>
+
+      <View style={styles.section}>
+        <View style={styles.row}>
+          <Text style={styles.rowLabel}>Cidade</Text>
+          <Text style={styles.rowValue}>{user?.city ?? '—'}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.rowLabel}>Nível</Text>
+          <Text style={styles.rowValue}>
+            {formatLevel(user?.self_level ?? null)}
+          </Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.rowLabel}>Posições</Text>
+          <Text style={styles.rowValue}>
+            {formatPositions(user?.positions ?? null)}
+          </Text>
+        </View>
+      </View>
+
+      <TouchableOpacity style={styles.editButton} onPress={handleEditProfile}>
+        <Text style={styles.editButtonText}>Editar perfil</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+        <Text style={styles.logoutButtonText}>Sair</Text>
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
+    paddingHorizontal: 24,
+    paddingTop: 64,
+    paddingBottom: 32,
+  },
+  name: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  email: {
+    fontSize: 15,
+    color: '#666',
+    marginBottom: 32,
+  },
+  section: {
+    borderTopWidth: 1,
+    borderTopColor: '#eee',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  rowLabel: {
+    fontSize: 15,
+    color: '#666',
+  },
+  rowValue: {
+    fontSize: 15,
+    color: '#333',
+    fontWeight: '500',
+    flexShrink: 1,
+    textAlign: 'right',
+    marginLeft: 16,
+  },
+  editButton: {
+    marginTop: 32,
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#2563EB',
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  editButtonText: {
+    color: '#2563EB',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  logoutButton: {
+    marginTop: 12,
+    height: 48,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logoutButtonText: {
+    color: '#EF4444',
+    fontSize: 16,
   },
 });
