@@ -7,9 +7,10 @@ import { supabase } from '../config/supabase';
 // Usado exclusivamente pelo _layout.tsx raiz.
 //
 // Regras de redirecionamento:
+// - isSettingPassword true → sem redirect (usuário está criando senha)
 // - Não autenticado → /(auth)/login
 // - Autenticado + perfil incompleto → /onboarding
-// - Autenticado + perfil completo + em rota de auth ou onboarding → /(tabs)/home
+// - Autenticado + perfil completo + em rota de entrada → /(tabs)/home
 export function useAuthRedirect() {
   const router = useRouter();
   const segments = useSegments();
@@ -17,9 +18,8 @@ export function useAuthRedirect() {
     isAuthenticated,
     isLoading,
     isProfileComplete,
+    isSettingPassword,
     profileError,
-    setToken,
-    clearAuth,
     fetchProfile,
     logout,
     initializeAuth,
@@ -31,24 +31,58 @@ export function useAuthRedirect() {
   }, []);
 
   // Escuta mudanças de sessão do Supabase SDK em tempo real.
-  // Atualiza o store quando o token é refreshado ou a sessão é encerrada.
+  // IMPORTANTE: usar useAuthStore.getState() dentro do callback para evitar
+  // closure stale — isSettingPassword lido do hook seria o valor no momento
+  // do mount, não o valor atual.
   useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setToken(session?.access_token ?? null);
-      if (!session) {
-        clearAuth();
-      }
-    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        // Ler estado atual em tempo real — evita closure stale
+        const store = useAuthStore.getState();
+
+        // SIGNED_OUT ou sessão nula: evento terminal — resetar tudo
+        if (event === 'SIGNED_OUT' || !session) {
+          store.setSettingPassword(false);
+          store.clearAuth();
+          return;
+        }
+
+        // Durante criação de senha: apenas manter token, sem fetchProfile
+        // nem redirect (useEffect de redirect retorna cedo para isSettingPassword)
+        if (store.isSettingPassword) {
+          store.setToken(session.access_token);
+          return;
+        }
+
+        // Login com senha: carregar perfil e permitir redirect automático
+        if (event === 'SIGNED_IN') {
+          store.setToken(session.access_token);
+          store.setLoading(true);
+          await store.fetchProfile();
+          store.setLoading(false);
+          return;
+        }
+
+        // Token renovado automaticamente pelo SDK: apenas atualizar
+        if (event === 'TOKEN_REFRESHED') {
+          store.setToken(session.access_token);
+          return;
+        }
+
+        // INITIAL_SESSION e outros eventos: ignorar silenciosamente
+        // (initializeAuth já tratou o boot)
+      },
+    );
 
     return () => subscription.unsubscribe();
   }, []);
 
   // Redireciona baseado no estado de autenticação e completude do perfil.
-  // isLoading: true no boot para evitar flash de tela incorreta.
   useEffect(() => {
-    if (isLoading || profileError) return;
+    if (isLoading) return;
+
+    // Usuário está no fluxo de criação de senha — sem redirect
+    if (isSettingPassword) return;
 
     const segment = segments[0] as string | undefined;
     const inAuthGroup = segment === '(auth)';
@@ -68,7 +102,7 @@ export function useAuthRedirect() {
     if (inAuthGroup || inOnboarding) {
       router.replace('/(tabs)/home');
     }
-  }, [isAuthenticated, isLoading, isProfileComplete, profileError, segments]);
+  }, [isAuthenticated, isLoading, isProfileComplete, isSettingPassword, segments]);
 
   return { isLoading, profileError, fetchProfile, logout };
 }
