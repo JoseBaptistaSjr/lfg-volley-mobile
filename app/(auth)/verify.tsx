@@ -18,7 +18,7 @@ import { useAuthStore } from '../../src/stores/auth.store';
 // detecta a nova sessão e redireciona para (tabs)/home automaticamente.
 export default function VerifyScreen() {
   const { email } = useLocalSearchParams<{ email: string }>();
-  const { setToken } = useAuthStore();
+  const { setToken, setSettingPassword } = useAuthStore();
   const router = useRouter();
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -40,9 +40,21 @@ export default function VerifyScreen() {
 
     try {
       const session = await verifyOtp(email, trimmedCode);
-      // Atualizar o store com o token — o useEffect de onAuthStateChange
-      // no _layout.tsx também será disparado e fará o redirect
+
+      // ORDEM IMPORTA — não inverter:
+      // 1. Bloquear redirect ANTES de setar token
+      //    Se setToken vier primeiro, onAuthStateChange dispara SIGNED_IN
+      //    com isSettingPassword=false e aciona fetchProfile+redirect
+      //    antes do usuário criar a senha.
+      setSettingPassword(true);
+
+      // 2. Setar token DEPOIS do bloqueio estar ativo
       setToken(session.access_token);
+
+      router.push({
+        pathname: '/(auth)/create-password',
+        params: { email: email ?? '' },
+      });
     } catch (error) {
       Alert.alert(
         'Código inválido',
