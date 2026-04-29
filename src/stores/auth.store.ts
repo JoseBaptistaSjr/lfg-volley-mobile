@@ -15,7 +15,7 @@ function computeIsProfileComplete(user: IUser | null): boolean {
 }
 
 // Estado de autenticação e perfil da aplicação.
-// A sessão é gerenciada pelo Supabase SDK via SecureStore — sem middleware de persistência na v1.
+// A sessão é armazenada pelo Supabase SDK via SecureStore — sem middleware adicional na v1.
 interface AuthState {
   token: string | null;
   user: IUser | null;
