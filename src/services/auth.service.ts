@@ -5,7 +5,7 @@ import { Session } from '@supabase/supabase-js';
 // Componentes e stores chamam este service — nunca o supabase diretamente.
 
 // Envia código OTP para verificação de email no fluxo de registro.
-// Renomeado de sendMagicLink — OTP não é mais usado como método de login.
+// OTP não é mais usado como método de login — apenas para verificar o email no cadastro.
 export async function sendVerificationOtp(email: string): Promise<void> {
   const { error } = await supabase.auth.signInWithOtp({
     email,
