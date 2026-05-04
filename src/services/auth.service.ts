@@ -1,5 +1,4 @@
 import { supabase } from '../config/supabase';
-import { Session } from '@supabase/supabase-js';
 
 // Serviço de autenticação. Encapsula todas as chamadas ao Supabase Auth.
 // Componentes e stores chamam este service — nunca o supabase diretamente.
@@ -68,13 +67,4 @@ export async function logout(): Promise<void> {
   const { error } = await supabase.auth.signOut();
 
   if (error) throw new Error(error.message);
-}
-
-// Retorna a sessão ativa ou null se não há sessão.
-export async function getSession(): Promise<Session | null> {
-  const { data, error } = await supabase.auth.getSession();
-
-  if (error) throw new Error(error.message);
-
-  return data.session;
 }
