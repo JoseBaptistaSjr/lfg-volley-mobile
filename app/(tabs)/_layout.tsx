@@ -11,7 +11,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen
-        name="home"
+        name="home/index"
         options={{
           title: 'Início',
           tabBarIcon: ({ focused, color, size }) => (
@@ -24,7 +24,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="my-matches"
+        name="my-matches/index"
         options={{
           title: 'Minhas Partidas',
           tabBarIcon: ({ focused, color, size }) => (
@@ -37,7 +37,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="profile/index"
         options={{
           title: 'Perfil',
           tabBarIcon: ({ focused, color, size }) => (
