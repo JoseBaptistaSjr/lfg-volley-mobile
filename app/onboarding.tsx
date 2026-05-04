@@ -13,6 +13,7 @@ import { updateProfile } from '../src/services/user.service';
 import { useAuthStore } from '../src/stores/auth.store';
 import { ChipSelect } from '../src/components/ui/ChipSelect';
 import { LEVEL_LABELS, POSITION_LABELS } from '../src/constants/labels';
+import { PlayerLevel, PlayerPosition } from '../src/constants/enums';
 
 // Opções de nível para seleção única
 const LEVEL_OPTIONS = Object.entries(LEVEL_LABELS).map(([value, label]) => ({
@@ -73,8 +74,9 @@ export default function OnboardingScreen() {
     try {
       const updatedUser = await updateProfile({
         city: city.trim(),
-        self_level: selectedLevel[0],
-        positions: selectedPositions,
+        // ChipSelect usa string[] — os valores são PlayerLevel/PlayerPosition válidos
+        self_level: selectedLevel[0] as PlayerLevel,
+        positions: selectedPositions as PlayerPosition[],
       });
 
       // setUser recalcula isProfileComplete → useAuthRedirect detecta e
