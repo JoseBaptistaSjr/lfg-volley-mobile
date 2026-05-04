@@ -1,3 +1,4 @@
+import { Colors } from '../../src/constants/colors';
 import { useState, useEffect } from 'react';
 import {
   View,
@@ -310,7 +311,7 @@ export default function CreateMatchScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.background,
   },
   container: {
     paddingHorizontal: 16,
@@ -320,18 +321,18 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 6,
     marginTop: 12,
   },
   input: {
     height: 44,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 15,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   row: {
     flexDirection: 'row',
@@ -343,7 +344,7 @@ const styles = StyleSheet.create({
   submitButton: {
     marginTop: 32,
     height: 52,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -352,7 +353,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   submitButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 17,
     fontWeight: '600',
   },

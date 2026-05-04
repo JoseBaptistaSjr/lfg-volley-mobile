@@ -1,3 +1,4 @@
+import { Colors } from '../../../src/constants/colors';
 import { useState, useCallback, useRef } from 'react';
 import {
   View,
@@ -236,7 +237,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.background,
   },
   centered: {
     flex: 1,
@@ -258,7 +259,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
     marginBottom: 4,
@@ -281,7 +282,7 @@ const styles = StyleSheet.create({
   button: {
     height: 44,
     paddingHorizontal: 24,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -298,18 +299,19 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.25,
     shadowRadius: 6,
     elevation: 6,
   },
   fabIcon: {
     fontSize: 28,
-    color: '#fff',
+    color: Colors.primary,
     lineHeight: 32,
+    fontWeight: '700',
   },
 });

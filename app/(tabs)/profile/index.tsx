@@ -1,3 +1,4 @@
+import { Colors } from '../../../src/constants/colors';
 import {
   View,
   Text,
@@ -97,12 +98,12 @@ const styles = StyleSheet.create({
   },
   email: {
     fontSize: 15,
-    color: '#666',
+    color: Colors.textSecondary,
     marginBottom: 32,
   },
   section: {
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: Colors.borderLight,
   },
   row: {
     flexDirection: 'row',
@@ -110,15 +111,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.borderLight,
   },
   rowLabel: {
     fontSize: 15,
-    color: '#666',
+    color: Colors.textSecondary,
   },
   rowValue: {
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
     fontWeight: '500',
     flexShrink: 1,
     textAlign: 'right',
@@ -128,13 +129,13 @@ const styles = StyleSheet.create({
     marginTop: 32,
     height: 48,
     borderWidth: 1,
-    borderColor: '#2563EB',
+    borderColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
   editButtonText: {
-    color: '#2563EB',
+    color: Colors.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logoutButtonText: {
-    color: '#EF4444',
+    color: Colors.error,
     fontSize: 16,
   },
 });

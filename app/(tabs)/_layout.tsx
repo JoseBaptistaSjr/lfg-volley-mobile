@@ -1,13 +1,18 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Colors } from '../../src/constants/colors';
 
-// Layout das tabs principais com ícones Ionicons.
+// Layout das tabs principais com ícones Ionicons e paleta Falta 1.
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#2563EB',
+        tabBarActiveTintColor: Colors.primary,
+        tabBarInactiveTintColor: Colors.textMuted,
+        tabBarStyle: {
+          borderTopColor: Colors.borderLight,
+        },
       }}
     >
       <Tabs.Screen

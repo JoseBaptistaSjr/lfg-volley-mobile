@@ -1,4 +1,5 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { Colors } from '../../constants/colors';
 
 interface LocationFieldsProps {
   locationName: string;
@@ -114,11 +115,11 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#2563EB',
+    borderColor: Colors.primary,
   },
   locationButtonText: {
     fontSize: 13,
-    color: '#2563EB',
-    fontWeight: '500',
+    color: Colors.primary,
+    fontWeight: '600',
   },
 });

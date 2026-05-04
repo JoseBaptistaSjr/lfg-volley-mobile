@@ -1,3 +1,4 @@
+import { Colors } from '../src/constants/colors';
 import { ActivityIndicator, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
 import { useAuthRedirect } from '../src/hooks/useAuthRedirect';
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
   button: {
     width: '100%',
     height: 48,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   linkButtonText: {
-    color: '#2563EB',
+    color: Colors.primary,
     fontSize: 16,
   },
 });

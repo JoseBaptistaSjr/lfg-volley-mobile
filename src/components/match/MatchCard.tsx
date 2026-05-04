@@ -6,6 +6,7 @@ import {
   LEVEL_LABELS,
   MATCH_STATUS_LABELS,
 } from '../../constants/labels';
+import { Colors } from '../../constants/colors';
 import { formatMatchDate } from '../../utils/date';
 
 interface MatchCardProps {
@@ -36,16 +37,18 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
         <Text style={styles.title} numberOfLines={1}>
           {title}
         </Text>
-        <Text style={styles.modality}>{modality}</Text>
+        <View style={styles.modalityBadge}>
+          <Text style={styles.modalityText}>{modality}</Text>
+        </View>
       </View>
 
       {showStatusBadge && (
         <View
           style={[
             styles.badge,
-            match.status === 'CONFIRMED' && styles.badge_CONFIRMED,
-            match.status === 'CANCELLED' && styles.badge_CANCELLED,
-            match.status === 'CLOSED' && styles.badge_CLOSED,
+            match.status === 'CONFIRMED' && styles.badgeConfirmed,
+            match.status === 'CANCELLED' && styles.badgeCancelled,
+            match.status === 'CLOSED' && styles.badgeClosed,
           ]}
         >
           <Text style={styles.badgeText}>
@@ -73,7 +76,7 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.surface,
     borderRadius: 12,
     padding: 16,
     marginHorizontal: 16,
@@ -93,14 +96,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
     flex: 1,
     marginRight: 8,
   },
-  modality: {
-    fontSize: 14,
+  modalityBadge: {
+    backgroundColor: Colors.accent,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  modalityText: {
+    fontSize: 13,
     fontWeight: '700',
-    color: '#2563EB',
+    color: Colors.primary,
   },
   badge: {
     alignSelf: 'flex-start',
@@ -108,24 +117,24 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 4,
     marginBottom: 6,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: Colors.borderLight,
   },
-  badge_CONFIRMED: { backgroundColor: '#d1fae5' },
-  badge_CANCELLED: { backgroundColor: '#fee2e2' },
-  badge_CLOSED: { backgroundColor: '#f3f4f6' },
+  badgeConfirmed: { backgroundColor: Colors.badgeConfirmedBg },
+  badgeCancelled: { backgroundColor: Colors.badgeCancelledBg },
+  badgeClosed: { backgroundColor: Colors.badgeClosedBg },
   badgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.badgeText,
   },
   location: {
     fontSize: 14,
-    color: '#555',
+    color: Colors.textSecondary,
     marginBottom: 4,
   },
   date: {
     fontSize: 14,
-    color: '#555',
+    color: Colors.textSecondary,
     marginBottom: 10,
   },
   footer: {
@@ -134,6 +143,6 @@ const styles = StyleSheet.create({
   },
   footerItem: {
     fontSize: 13,
-    color: '#666',
+    color: Colors.textMuted,
   },
 });
