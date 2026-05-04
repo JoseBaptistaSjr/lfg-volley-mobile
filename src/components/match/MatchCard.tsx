@@ -40,7 +40,14 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
       </View>
 
       {showStatusBadge && (
-        <View style={[styles.badge, styles[`badge_${match.status}`] ?? {}]}>
+        <View
+          style={[
+            styles.badge,
+            match.status === 'CONFIRMED' && styles.badge_CONFIRMED,
+            match.status === 'CANCELLED' && styles.badge_CANCELLED,
+            match.status === 'CLOSED' && styles.badge_CLOSED,
+          ]}
+        >
           <Text style={styles.badgeText}>
             {MATCH_STATUS_LABELS[match.status] ?? match.status}
           </Text>

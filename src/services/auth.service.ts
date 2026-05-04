@@ -1,4 +1,5 @@
 import { supabase } from '../config/supabase';
+import { Session } from '@supabase/supabase-js';
 
 // Serviço de autenticação. Encapsula todas as chamadas ao Supabase Auth.
 // Componentes e stores chamam este service — nunca o supabase diretamente.
