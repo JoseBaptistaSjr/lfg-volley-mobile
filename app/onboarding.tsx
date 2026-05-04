@@ -1,3 +1,4 @@
+import { Colors } from '../src/constants/colors';
 import { useState } from 'react';
 import {
   View,
@@ -158,14 +159,14 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 15,
-    color: '#666',
+    color: Colors.textSecondary,
     marginBottom: 32,
     lineHeight: 22,
   },
   label: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 10,
   },
   labelSpacing: {
@@ -174,7 +175,7 @@ const styles = StyleSheet.create({
   input: {
     height: 48,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 16,
     fontSize: 16,
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
   button: {
     marginTop: 32,
     height: 52,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   buttonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 17,
     fontWeight: '600',
   },

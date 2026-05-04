@@ -69,12 +69,3 @@ export async function logout(): Promise<void> {
 
   if (error) throw new Error(error.message);
 }
-
-// Retorna a sessão ativa ou null se não há sessão.
-export async function getSession(): Promise<Session | null> {
-  const { data, error } = await supabase.auth.getSession();
-
-  if (error) throw new Error(error.message);
-
-  return data.session;
-}
