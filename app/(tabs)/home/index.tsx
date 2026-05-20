@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useMatchStore } from '../../../src/stores/match.store';
+import { useAuthStore } from '../../../src/stores/auth.store';
 import { MatchCard } from '../../../src/components/match/MatchCard';
 import { EmptyState } from '../../../src/components/ui/EmptyState';
 import { ChipSelect } from '../../../src/components/ui/ChipSelect';
@@ -44,6 +45,7 @@ export default function HomeScreen() {
     fetchMore,
     setFilter,
   } = useMatchStore();
+  const { user } = useAuthStore();
 
   const [locationDenied, setLocationDenied] = useState(false);
   const locationRef = useRef<{ latitude: number; longitude: number } | null>(
@@ -153,7 +155,15 @@ export default function HomeScreen() {
   }
 
   const listHeader = (
-    <View style={styles.filtersContainer}>
+    <View>
+      <View style={styles.homeHeader}>
+        <Text style={styles.homeTitle}>Falta 1</Text>
+        {user?.city ? (
+          <Text style={styles.homeSubtitle}>{user.city}</Text>
+        ) : null}
+      </View>
+
+      <View style={styles.filtersContainer}>
       <Text style={styles.filterLabel}>Nível</Text>
       <ChipSelect
         options={LEVEL_OPTIONS}
@@ -166,6 +176,7 @@ export default function HomeScreen() {
         selected={[String(filters.radius_km)]}
         onToggle={handleRadiusChange}
       />
+      </View>
     </View>
   );
 
@@ -255,6 +266,22 @@ const styles = StyleSheet.create({
   },
   emptyList: {
     flexGrow: 1,
+  },
+  homeHeader: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 8,
+    backgroundColor: Colors.white,
+  },
+  homeTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: Colors.primary,
+  },
+  homeSubtitle: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    marginTop: 2,
   },
   filtersContainer: {
     paddingHorizontal: 16,
