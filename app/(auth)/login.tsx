@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { signIn } from '../../src/services/auth.service';
 
@@ -45,7 +46,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Falta 1</Text>
       <Text style={styles.subtitle}>Entre para encontrar sua partida</Text>
 
@@ -108,7 +109,7 @@ export default function LoginScreen() {
       >
         <Text style={styles.linkButtonText}>Esqueci minha senha</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 

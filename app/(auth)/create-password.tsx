@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { updatePassword } from '../../src/services/auth.service';
 import { useAuthStore } from '../../src/stores/auth.store';
@@ -81,7 +82,7 @@ export default function CreatePasswordScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Crie sua senha</Text>
       <Text style={styles.subtitle}>
         Sua senha deve ter pelo menos {MIN_PASSWORD_LENGTH} caracteres
@@ -128,7 +129,7 @@ export default function CreatePasswordScreen() {
           <Text style={styles.buttonText}>Criar senha</Text>
         )}
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 

@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { verifyOtp } from '../../src/services/auth.service';
 import { useAuthStore } from '../../src/stores/auth.store';
@@ -67,7 +68,7 @@ export default function VerifyScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Verifique seu email</Text>
       <Text style={styles.subtitle}>
         Enviamos um código de 8 dígitos para{'\n'}
@@ -103,7 +104,7 @@ export default function VerifyScreen() {
       >
         <Text style={styles.backButtonText}>Voltar para login</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 

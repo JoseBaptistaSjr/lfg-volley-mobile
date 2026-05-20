@@ -10,6 +10,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { updateProfile } from '../src/services/user.service';
 import { useAuthStore } from '../src/stores/auth.store';
 import { ChipSelect } from '../src/components/ui/ChipSelect';
@@ -94,6 +95,7 @@ export default function OnboardingScreen() {
   };
 
   return (
+    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
     <ScrollView
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled"
@@ -142,6 +144,7 @@ export default function OnboardingScreen() {
         )}
       </TouchableOpacity>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 

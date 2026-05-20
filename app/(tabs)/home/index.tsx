@@ -11,6 +11,7 @@ import {
   Linking,
   RefreshControl,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useMatchStore } from '../../../src/stores/match.store';
@@ -174,7 +175,7 @@ export default function HomeScreen() {
     ) : null;
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       {isLoading && matches.length === 0 ? (
         <ActivityIndicator style={styles.fullLoader} size="large" />
       ) : error && matches.length === 0 ? (
@@ -230,7 +231,7 @@ export default function HomeScreen() {
       >
         <Text style={styles.fabIcon}>+</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 
