@@ -1,5 +1,6 @@
 import { Colors } from '../../src/constants/colors';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 // Tela de recuperação de senha.
@@ -8,7 +9,7 @@ export default function ForgotPasswordScreen() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Recuperar senha</Text>
       <Text style={styles.message}>
         Para redefinir sua senha, use a opção "Criar conta" com o mesmo email.
@@ -25,7 +26,7 @@ export default function ForgotPasswordScreen() {
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
         <Text style={styles.backButtonText}>Voltar para login</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 

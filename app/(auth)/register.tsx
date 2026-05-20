@@ -9,6 +9,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { sendVerificationOtp } from '../../src/services/auth.service';
 
@@ -52,7 +53,7 @@ export default function RegisterScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Criar conta</Text>
       <Text style={styles.subtitle}>
         Informe seu email para receber o código de verificação
@@ -88,7 +89,7 @@ export default function RegisterScreen() {
       >
         <Text style={styles.backButtonText}>Voltar para login</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 

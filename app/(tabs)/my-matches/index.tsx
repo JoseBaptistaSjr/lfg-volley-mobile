@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useMyMatchesStore } from '../../../src/stores/my-matches.store';
 import { MatchListTab } from '../../../src/components/match/MatchListTab';
@@ -24,7 +25,7 @@ export default function MyMatchesScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <View style={styles.tabBar}>
         {(['organized', 'participating'] as TabKey[]).map((tab) => (
           <TouchableOpacity
@@ -62,7 +63,7 @@ export default function MyMatchesScreen() {
           onPressMatch={handlePressMatch}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 

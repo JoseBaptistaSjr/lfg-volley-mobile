@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { Colors } from '../../constants/colors';
 import { IMatchPlayer } from '../../types/match.types';
 import { SkillVote, ConductVote } from '../../constants/enums';
 import { useRatingStore } from '../../stores/rating.store';
@@ -178,19 +179,19 @@ export function RatingSection({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     marginBottom: 8,
   },
   header: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
     marginBottom: 4,
   },
   subheader: {
     fontSize: 13,
-    color: '#888',
+    color: Colors.textMuted,
     marginBottom: 16,
   },
   playerSection: {
@@ -202,17 +203,17 @@ const styles = StyleSheet.create({
   playerName: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 8,
   },
   ratedText: {
     fontSize: 14,
-    color: '#16a34a',
+    color: Colors.success,
     fontWeight: '500',
   },
   voteLabel: {
     fontSize: 13,
-    color: '#555',
+    color: Colors.textSecondary,
     marginBottom: 6,
   },
   chips: {
@@ -225,19 +226,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#ccc',
-    backgroundColor: '#fff',
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
   },
   chipSelected: {
-    backgroundColor: '#2563EB',
-    borderColor: '#2563EB',
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   chipText: {
     fontSize: 14,
-    color: '#333',
+    color: Colors.textPrimary,
   },
   chipTextSelected: {
-    color: '#fff',
+    color: Colors.white,
     fontWeight: '600',
   },
   submitButton: {
@@ -252,7 +253,7 @@ const styles = StyleSheet.create({
     opacity: 0.4,
   },
   submitText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 14,
     fontWeight: '600',
   },

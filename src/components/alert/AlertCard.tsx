@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { IAlert } from '../../types/alert.types';
+import { Colors } from '../../constants/colors';
 
 interface AlertCardProps {
   alert: IAlert;
@@ -67,7 +68,7 @@ export function AlertCard({ alert, onToggle, onDelete }: AlertCardProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 16,
     marginHorizontal: 16,
@@ -87,11 +88,11 @@ const styles = StyleSheet.create({
   radius: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
   },
   coords: {
     fontSize: 12,
-    color: '#888',
+    color: Colors.textMuted,
   },
   badge: {
     alignSelf: 'flex-start',
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
   },
   deleteText: {
     fontSize: 14,
-    color: '#dc2626',
+    color: Colors.danger,
     fontWeight: '700',
   },
 });

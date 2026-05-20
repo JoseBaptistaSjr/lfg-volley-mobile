@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { IMatch } from '../../types/match.types';
+import { Colors } from '../../constants/colors';
 import { MatchStatus } from '../../constants/enums';
 import {
   MODALITY_LABELS,
@@ -133,7 +134,7 @@ export function MatchInfo({ match }: MatchInfoProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     marginBottom: 8,
   },
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
     flex: 1,
     marginRight: 8,
   },
@@ -191,29 +192,29 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
     flex: 1,
   },
   locationName: {
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
     fontWeight: '500',
   },
   locationAddress: {
     fontSize: 13,
-    color: '#666',
+    color: Colors.textSecondary,
     marginTop: 2,
   },
   link: {
     fontSize: 13,
-    color: '#2563EB',
+    color: Colors.primary,
     marginTop: 4,
     textDecorationLine: 'underline',
   },
   sensitiveRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: Colors.background,
     borderRadius: 8,
     padding: 12,
     marginTop: 8,
@@ -224,22 +225,22 @@ const styles = StyleSheet.create({
   },
   sensitiveLabel: {
     fontSize: 12,
-    color: '#666',
+    color: Colors.textSecondary,
     marginBottom: 2,
   },
   sensitiveValue: {
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
     fontWeight: '500',
   },
   actionButton: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
   },
   actionButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 13,
     fontWeight: '600',
   },

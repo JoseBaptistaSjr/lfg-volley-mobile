@@ -4,12 +4,11 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
   ScrollView,
-  ActivityIndicator,
   Alert,
   StyleSheet,
 } from 'react-native';
+import { LoadingButton } from '../../src/components/ui/LoadingButton';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import * as matchService from '../../src/services/match.service';
@@ -293,17 +292,11 @@ export default function CreateMatchScreen() {
         editable={!isLoading}
       />
 
-      <TouchableOpacity
-        style={[styles.submitButton, isLoading && styles.buttonDisabled]}
+      <LoadingButton
+        title="Criar Partida"
         onPress={() => void handleSubmit()}
-        disabled={isLoading}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.submitButtonText}>Criar Partida</Text>
-        )}
-      </TouchableOpacity>
+        isLoading={isLoading}
+      />
     </ScrollView>
   );
 }
@@ -340,21 +333,5 @@ const styles = StyleSheet.create({
   },
   halfField: {
     flex: 1,
-  },
-  submitButton: {
-    marginTop: 32,
-    height: 52,
-    backgroundColor: Colors.primary,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonDisabled: {
-    opacity: 0.6,
-  },
-  submitButtonText: {
-    color: Colors.white,
-    fontSize: 17,
-    fontWeight: '600',
   },
 });

@@ -8,6 +8,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../../src/stores/auth.store';
 import { getPlayerStats } from '../../../src/services/user.service';
@@ -59,6 +60,7 @@ export default function ProfileScreen() {
   };
 
   return (
+    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.name}>{user?.name ?? '—'}</Text>
       <Text style={styles.email}>{user?.email ?? '—'}</Text>
@@ -130,6 +132,7 @@ export default function ProfileScreen() {
         <Text style={styles.logoutButtonText}>Sair</Text>
       </TouchableOpacity>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 

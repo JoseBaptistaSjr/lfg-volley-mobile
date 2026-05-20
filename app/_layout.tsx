@@ -2,11 +2,14 @@ import { Colors } from '../src/constants/colors';
 import { ActivityIndicator, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
 import { useAuthRedirect } from '../src/hooks/useAuthRedirect';
+import PushNotificationRegistrar from '../src/components/providers/PushNotificationRegistrar';
+import NotificationHandler from '../src/components/providers/NotificationHandler';
 
 // Layout raiz da aplicação.
 // Toda a lógica de redirecionamento está em useAuthRedirect.
 export default function RootLayout() {
-  const { isLoading, profileError, fetchProfile, logout } = useAuthRedirect();
+  const { isLoading, profileError, fetchProfile, logout, isAuthenticated, isProfileComplete } =
+    useAuthRedirect();
 
   if (isLoading) {
     return (
@@ -33,14 +36,24 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="(auth)" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="match" />
-      <Stack.Screen name="alerts" />
-      <Stack.Screen name="profile" />
-    </Stack>
+    <>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="onboarding" />
+        <Stack.Screen name="match" />
+        <Stack.Screen name="alerts" />
+        <Stack.Screen name="profile" />
+      </Stack>
+
+      {/* Push notifications — só quando autenticado e perfil completo */}
+      {isAuthenticated && isProfileComplete && (
+        <>
+          <PushNotificationRegistrar />
+          <NotificationHandler />
+        </>
+      )}
+    </>
   );
 }
 

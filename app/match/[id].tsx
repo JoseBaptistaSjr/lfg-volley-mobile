@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useLayoutEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -9,7 +9,7 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useMatchStore } from '../../src/stores/match.store';
 import { useOrganizerStore } from '../../src/stores/organizer.store';
 import { useRatingStore } from '../../src/stores/rating.store';
@@ -52,6 +52,19 @@ export default function MatchDetailScreen() {
 
   const { user } = useAuthStore();
   const userId = user?.id ?? '';
+
+  const navigation = useNavigation();
+
+  useLayoutEffect(() => {
+    if (selectedMatch) {
+      navigation.setOptions({
+        title:
+          selectedMatch.title ??
+          selectedMatch.location_name ??
+          'Detalhes',
+      });
+    }
+  }, [selectedMatch, navigation]);
 
   const loadData = useCallback(async () => {
     if (!id) return;
