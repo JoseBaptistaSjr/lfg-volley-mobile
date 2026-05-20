@@ -1,0 +1,191 @@
+import { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { useAuthStore } from '../../src/stores/auth.store';
+import { updateProfile } from '../../src/services/user.service';
+import { ChipSelect } from '../../src/components/ui/ChipSelect';
+import { PlayerLevel, PlayerPosition } from '../../src/constants/enums';
+import { LEVEL_LABELS, POSITION_LABELS } from '../../src/constants/labels';
+
+const LEVEL_OPTIONS = Object.entries(LEVEL_LABELS).map(([value, label]) => ({
+  value,
+  label,
+}));
+
+const POSITION_OPTIONS = Object.entries(POSITION_LABELS).map(
+  ([value, label]) => ({ value, label }),
+);
+
+// Tela de edição de perfil.
+// Pré-preenche com dados do store. Salva via PATCH /users/me.
+export default function EditProfileScreen() {
+  const router = useRouter();
+  const { user } = useAuthStore();
+
+  if (!user) {
+    router.back();
+    return null;
+  }
+
+  const [name, setName] = useState(user.name);
+  const [city, setCity] = useState(user.city ?? '');
+  const [level, setLevel] = useState<PlayerLevel | null>(user.self_level);
+  const [positions, setPositions] = useState<PlayerPosition[]>(
+    (user.positions as PlayerPosition[]) ?? [],
+  );
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLevelChange = (value: string) => {
+    setLevel(value as PlayerLevel);
+  };
+
+  const handlePositionToggle = (value: string) => {
+    setPositions((prev) => {
+      const pos = value as PlayerPosition;
+      return prev.includes(pos)
+        ? prev.filter((p) => p !== pos)
+        : [...prev, pos];
+    });
+  };
+
+  const handleSave = async () => {
+    if (!name.trim()) {
+      Alert.alert('Nome obrigatório', 'Informe seu nome para continuar.');
+      return;
+    }
+    if (positions.length === 0) {
+      Alert.alert('Posição obrigatória', 'Selecione ao menos uma posição.');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const result = await updateProfile({
+        name: name.trim(),
+        city: city.trim() || undefined,
+        self_level: level ?? undefined,
+        positions,
+      });
+
+      // Atualizar store fora de componente — evita closure stale
+      useAuthStore.getState().setUser(result);
+      router.back();
+    } catch (error) {
+      const message =
+        (error as { response?: { data?: { message?: string } } }).response
+          ?.data?.message ?? 'Erro ao salvar perfil';
+      Alert.alert('Erro', message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={styles.label}>Nome *</Text>
+      <TextInput
+        style={styles.input}
+        value={name}
+        onChangeText={setName}
+        autoCapitalize="words"
+        editable={!isLoading}
+      />
+
+      <Text style={styles.label}>Cidade</Text>
+      <TextInput
+        style={styles.input}
+        value={city}
+        onChangeText={setCity}
+        placeholder="Ex: São Paulo"
+        autoCapitalize="words"
+        editable={!isLoading}
+      />
+
+      <Text style={styles.label}>Nível</Text>
+      <ChipSelect
+        options={LEVEL_OPTIONS}
+        selected={level ? [level] : []}
+        onToggle={handleLevelChange}
+      />
+
+      <Text style={[styles.label, styles.labelSpacing]}>Posições *</Text>
+      <ChipSelect
+        options={POSITION_OPTIONS}
+        selected={positions}
+        onToggle={handlePositionToggle}
+      />
+
+      <TouchableOpacity
+        style={[styles.saveButton, isLoading && styles.buttonDisabled]}
+        onPress={() => void handleSave()}
+        disabled={isLoading}
+      >
+        {isLoading ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <Text style={styles.saveButtonText}>Salvar</Text>
+        )}
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  scroll: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  container: {
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 40,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 8,
+    marginTop: 16,
+  },
+  labelSpacing: {
+    marginTop: 20,
+  },
+  input: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    backgroundColor: '#fff',
+  },
+  saveButton: {
+    marginTop: 32,
+    height: 52,
+    backgroundColor: '#1C3461',
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 17,
+    fontWeight: '600',
+  },
+});
