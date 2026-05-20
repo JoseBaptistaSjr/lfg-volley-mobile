@@ -104,5 +104,12 @@ export function useAuthRedirect() {
     }
   }, [isAuthenticated, isLoading, isProfileComplete, isSettingPassword, segments]);
 
-  return { isLoading, profileError, fetchProfile, logout };
+  return {
+    isLoading,
+    profileError,
+    fetchProfile,
+    logout,
+    isAuthenticated,
+    isProfileComplete,
+  };
 }
