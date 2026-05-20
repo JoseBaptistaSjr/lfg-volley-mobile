@@ -4,13 +4,12 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
   StyleSheet,
   ScrollView,
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LoadingButton } from '../src/components/ui/LoadingButton';
 import { updateProfile } from '../src/services/user.service';
 import { useAuthStore } from '../src/stores/auth.store';
 import { ChipSelect } from '../src/components/ui/ChipSelect';
@@ -132,17 +131,11 @@ export default function OnboardingScreen() {
         onToggle={handlePositionToggle}
       />
 
-      <TouchableOpacity
-        style={[styles.button, isLoading && styles.buttonDisabled]}
-        onPress={handleSubmit}
-        disabled={isLoading}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.buttonText}>Começar</Text>
-        )}
-      </TouchableOpacity>
+      <LoadingButton
+        title="Começar"
+        onPress={() => void handleSubmit()}
+        isLoading={isLoading}
+      />
     </ScrollView>
     </SafeAreaView>
   );
@@ -183,21 +176,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 16,
     marginBottom: 20,
-  },
-  button: {
-    marginTop: 32,
-    height: 52,
-    backgroundColor: Colors.primary,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonDisabled: {
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: Colors.white,
-    fontSize: 17,
-    fontWeight: '600',
   },
 });

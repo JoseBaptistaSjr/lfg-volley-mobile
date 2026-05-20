@@ -5,13 +5,13 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  ActivityIndicator,
   StyleSheet,
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { signIn } from '../../src/services/auth.service';
+import { LoadingButton } from '../../src/components/ui/LoadingButton';
 
 // Tela de login com email e senha.
 // Após signIn, o onAuthStateChange (SIGNED_IN) em useAuthRedirect
@@ -82,17 +82,11 @@ export default function LoginScreen() {
         </View>
       )}
 
-      <TouchableOpacity
-        style={[styles.primaryButton, isLoading && styles.buttonDisabled]}
-        onPress={handleSignIn}
-        disabled={isLoading}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.primaryButtonText}>Entrar</Text>
-        )}
-      </TouchableOpacity>
+      <LoadingButton
+        title="Entrar"
+        onPress={() => void handleSignIn()}
+        isLoading={isLoading}
+      />
 
       <TouchableOpacity
         style={styles.outlineButton}
@@ -158,24 +152,6 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     fontSize: 14,
     textDecorationLine: 'underline',
-  },
-  primaryButton: {
-    width: '100%',
-    height: 48,
-    backgroundColor: Colors.primary,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 4,
-    marginBottom: 12,
-  },
-  buttonDisabled: {
-    opacity: 0.6,
-  },
-  primaryButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
   },
   outlineButton: {
     width: '100%',
