@@ -1,5 +1,6 @@
 import { View, TouchableOpacity, Text, Alert, StyleSheet } from 'react-native';
 import { IMatch } from '../../types/match.types';
+import { Colors } from '../../constants/colors';
 import { MatchStatus } from '../../constants/enums';
 
 interface OrganizerActionsProps {
@@ -53,24 +54,24 @@ export function OrganizerActions({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     marginBottom: 8,
   },
   header: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
     marginBottom: 12,
   },
   cancelButton: {
     height: 44,
     borderRadius: 8,
-    backgroundColor: '#fee2e2',
+    backgroundColor: Colors.badgeCancelledBg,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#fca5a5',
+    borderColor: Colors.error,
   },
   buttonDisabled: {
     opacity: 0.5,
@@ -78,6 +79,6 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#dc2626',
+    color: Colors.danger,
   },
 });

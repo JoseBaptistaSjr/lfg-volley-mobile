@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { IMatchPlayer } from '../../types/match.types';
+import { Colors } from '../../constants/colors';
 import { PaymentStatus } from '../../constants/enums';
 import {
   getConfirmedPlayers,
@@ -176,23 +177,23 @@ export function PlayerList({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     marginBottom: 8,
   },
   sectionHeader: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a1a1a',
+    color: Colors.textPrimary,
     marginBottom: 12,
   },
   waitlistHeader: {
     marginTop: 16,
-    color: '#555',
+    color: Colors.textSecondary,
   },
   emptyText: {
     fontSize: 14,
-    color: '#999',
+    color: Colors.textMuted,
   },
   playerRow: {
     flexDirection: 'row',
@@ -204,7 +205,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#1e3a5f',
+    backgroundColor: Colors.navy,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -216,7 +217,7 @@ const styles = StyleSheet.create({
   playerName: {
     flex: 1,
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
   },
   waitlistBadge: {
     backgroundColor: '#f3f4f6',
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
   },
   waitlistText: {
     fontSize: 12,
-    color: '#666',
+    color: Colors.textSecondary,
     fontWeight: '600',
   },
   orgActions: {
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   removeButton: {
-    backgroundColor: '#fee2e2',
+    backgroundColor: Colors.badgeCancelledBg,
   },
   iconButtonText: {
     fontSize: 14,
