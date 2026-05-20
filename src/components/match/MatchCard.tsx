@@ -25,50 +25,58 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
   const cost = match.cost_per_player
     ? `R$ ${match.cost_per_player.toFixed(2)}`
     : 'Gratuita';
+  const isFull = match.confirmed_count >= match.max_players;
   const showStatusBadge = match.status !== MatchStatus.OPEN;
 
   return (
     <TouchableOpacity
       style={styles.container}
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.75}
     >
-      <View style={styles.header}>
-        <Text style={styles.title} numberOfLines={1}>
-          {title}
-        </Text>
-        <View style={styles.modalityBadge}>
-          <Text style={styles.modalityText}>{modality}</Text>
+      {/* Borda lateral ouro — identidade visual */}
+      <View style={styles.accentBar} />
+
+      <View style={styles.content}>
+        {/* Cabeçalho: título + badge de modalidade */}
+        <View style={styles.header}>
+          <Text style={styles.title} numberOfLines={1}>{title}</Text>
+          <View style={styles.modalityBadge}>
+            <Text style={styles.modalityText}>{modality}</Text>
+          </View>
         </View>
-      </View>
 
-      {showStatusBadge && (
-        <View
-          style={[
-            styles.badge,
-            match.status === 'CONFIRMED' && styles.badgeConfirmed,
-            match.status === 'CANCELLED' && styles.badgeCancelled,
-            match.status === 'CLOSED' && styles.badgeClosed,
-          ]}
-        >
-          <Text style={styles.badgeText}>
-            {MATCH_STATUS_LABELS[match.status] ?? match.status}
-          </Text>
-        </View>
-      )}
+        {/* Badge de status (apenas quando não OPEN) */}
+        {showStatusBadge && (
+          <View style={[
+            styles.statusBadge,
+            match.status === MatchStatus.CONFIRMED && styles.statusConfirmed,
+            match.status === MatchStatus.CANCELLED && styles.statusCancelled,
+            match.status === MatchStatus.CLOSED && styles.statusClosed,
+          ]}>
+            <Text style={styles.statusText}>
+              {MATCH_STATUS_LABELS[match.status] ?? match.status}
+            </Text>
+          </View>
+        )}
 
-      <Text style={styles.location} numberOfLines={1}>
-        📍 {match.location_name}
-      </Text>
-
-      <Text style={styles.date}>{formatMatchDate(match.scheduled_at)}</Text>
-
-      <View style={styles.footer}>
-        <Text style={styles.footerItem}>
-          👥 {match.confirmed_count}/{match.max_players}
+        {/* Local e data */}
+        <Text style={styles.location} numberOfLines={1}>
+          📍 {match.location_name}
         </Text>
-        <Text style={styles.footerItem}>🏆 {level}</Text>
-        <Text style={styles.footerItem}>💰 {cost}</Text>
+        <Text style={styles.date}>{formatMatchDate(match.scheduled_at)}</Text>
+
+        {/* Rodapé: vagas, nível, custo */}
+        <View style={styles.footer}>
+          <View style={[styles.vagasBadge, isFull && styles.vagasFull]}>
+            <Text style={[styles.vagasText, isFull && styles.vagasTextFull]}>
+              👥 {match.confirmed_count}/{match.max_players}
+              {isFull ? ' · Lotada' : ''}
+            </Text>
+          </View>
+          <Text style={styles.footerItem}>🏆 {level}</Text>
+          <Text style={styles.footerItem}>💰 {cost}</Text>
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -76,16 +84,25 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.white,
     borderRadius: 12,
-    padding: 16,
     marginHorizontal: 16,
     marginVertical: 6,
+    flexDirection: 'row',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowRadius: 6,
+    elevation: 3,
+    overflow: 'hidden',
+  },
+  accentBar: {
+    width: 5,
+    backgroundColor: Colors.accent,
+  },
+  content: {
+    flex: 1,
+    padding: 14,
   },
   header: {
     flexDirection: 'row',
@@ -95,23 +112,24 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '600',
-    color: Colors.textPrimary,
+    fontWeight: '700',
+    color: Colors.primary,
     flex: 1,
     marginRight: 8,
   },
   modalityBadge: {
     backgroundColor: Colors.accent,
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 6,
   },
   modalityText: {
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 12,
+    fontWeight: '800',
     color: Colors.primary,
+    letterSpacing: 0.5,
   },
-  badge: {
+  statusBadge: {
     alignSelf: 'flex-start',
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -119,30 +137,50 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     backgroundColor: Colors.borderLight,
   },
-  badgeConfirmed: { backgroundColor: Colors.badgeConfirmedBg },
-  badgeCancelled: { backgroundColor: Colors.badgeCancelledBg },
-  badgeClosed: { backgroundColor: Colors.badgeClosedBg },
-  badgeText: {
+  statusConfirmed: { backgroundColor: Colors.badgeConfirmedBg },
+  statusCancelled: { backgroundColor: Colors.badgeCancelledBg },
+  statusClosed: { backgroundColor: Colors.badgeClosedBg },
+  statusText: {
     fontSize: 11,
     fontWeight: '600',
     color: Colors.badgeText,
   },
   location: {
-    fontSize: 14,
+    fontSize: 13,
     color: Colors.textSecondary,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   date: {
-    fontSize: 14,
+    fontSize: 13,
     color: Colors.textSecondary,
     marginBottom: 10,
+    fontWeight: '500',
   },
   footer: {
     flexDirection: 'row',
-    gap: 12,
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  vagasBadge: {
+    backgroundColor: Colors.background,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  vagasFull: {
+    backgroundColor: Colors.badgeCancelledBg,
+  },
+  vagasText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+  },
+  vagasTextFull: {
+    color: Colors.danger,
   },
   footerItem: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.textMuted,
   },
 });
