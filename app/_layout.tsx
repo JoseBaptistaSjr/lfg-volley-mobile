@@ -38,6 +38,8 @@ export default function RootLayout() {
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="onboarding" />
       <Stack.Screen name="match" />
+      <Stack.Screen name="alerts" />
+      <Stack.Screen name="profile" />
     </Stack>
   );
 }
