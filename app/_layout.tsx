@@ -36,22 +36,24 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="(auth)" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="match" />
-      <Stack.Screen name="alerts" />
-      <Stack.Screen name="profile" />
-    </Stack>
+    <>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="onboarding" />
+        <Stack.Screen name="match" />
+        <Stack.Screen name="alerts" />
+        <Stack.Screen name="profile" />
+      </Stack>
 
-    {/* Push notifications — só quando autenticado e perfil completo */}
-    {isAuthenticated && isProfileComplete && (
-      <>
-        <PushNotificationRegistrar />
-        <NotificationHandler />
-      </>
-    )}
+      {/* Push notifications — só quando autenticado e perfil completo */}
+      {isAuthenticated && isProfileComplete && (
+        <>
+          <PushNotificationRegistrar />
+          <NotificationHandler />
+        </>
+      )}
+    </>
   );
 }
 

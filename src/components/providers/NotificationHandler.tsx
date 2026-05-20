@@ -8,7 +8,9 @@ import { useRouter } from 'expo-router';
 // Tap: extrai matchId do data e navega para /match/:matchId.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: false, // Controlado pelo listener abaixo
+    shouldShowAlert: false,   // Controlado pelo listener abaixo
+    shouldShowBanner: false,
+    shouldShowList: false,
     shouldPlaySound: true,
     shouldSetBadge: false,
   }),
