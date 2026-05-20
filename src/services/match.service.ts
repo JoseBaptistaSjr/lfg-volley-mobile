@@ -54,3 +54,28 @@ export async function cancel(matchId: string): Promise<IMatch> {
   const response = await api.delete<{ data: IMatch }>(`/matches/${matchId}`);
   return response.data.data;
 }
+
+// Retorna partidas organizadas pelo usuário autenticado, ordenadas por data.
+// Inclui todos os status (histórico completo).
+export async function findOrganized(params?: {
+  page?: number;
+  limit?: number;
+}): Promise<IPaginatedResponse<IMatch>> {
+  const response = await api.get<IPaginatedResponse<IMatch>>(
+    '/matches/organized',
+    { params },
+  );
+  return response.data;
+}
+
+// Retorna partidas em que o usuário é jogador ativo (CONFIRMED ou WAITLIST).
+export async function findParticipating(params?: {
+  page?: number;
+  limit?: number;
+}): Promise<IPaginatedResponse<IMatch>> {
+  const response = await api.get<IPaginatedResponse<IMatch>>(
+    '/matches/participating',
+    { params },
+  );
+  return response.data;
+}
