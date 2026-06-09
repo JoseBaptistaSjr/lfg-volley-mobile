@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { Alert } from 'react-native';
 import { IAlert, ICreateAlert, IUpdateAlert } from '../types/alert.types';
 import * as alertService from '../services/alert.service';
+import { extractApiError } from '../utils/error';
 
 interface AlertState {
   alerts: IAlert[];
@@ -33,10 +34,7 @@ export const useAlertStore = create<AlertState>((set, get) => ({
       await alertService.create(data);
       await get().fetchAlerts();
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao criar alerta';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao criar alerta'));
       throw error; // Propagar para fechar o form apenas se sucesso
     }
   },
@@ -46,10 +44,7 @@ export const useAlertStore = create<AlertState>((set, get) => ({
       await alertService.update(alertId, data);
       await get().fetchAlerts();
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao atualizar alerta';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao atualizar alerta'));
     }
   },
 
@@ -58,10 +53,7 @@ export const useAlertStore = create<AlertState>((set, get) => ({
       await alertService.remove(alertId);
       await get().fetchAlerts();
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao deletar alerta';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao deletar alerta'));
     }
   },
 }));

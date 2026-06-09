@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { Alert } from 'react-native';
 import { IRating, ICreateRating } from '../types/rating.types';
 import * as ratingService from '../services/rating.service';
+import { extractApiError } from '../utils/error';
 
 // Store de avaliações pós-partida.
 // hasRated é getter — lê estado atual via get(), não modifica.
@@ -37,10 +38,7 @@ export const useRatingStore = create<RatingState>((set, get) => ({
       // Refrescar para marcar jogador como avaliado
       await get().fetchRatings(matchId);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao enviar avaliação';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao enviar avaliação'));
       throw error; // Propagar para RatingSection resetar estado local
     }
   },

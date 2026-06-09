@@ -4,6 +4,7 @@ import {
   findOrganized,
   findParticipating,
 } from '../services/match.service';
+import { extractApiError } from '../utils/error';
 
 interface MyMatchesState {
   organized: IMatch[];
@@ -27,11 +28,7 @@ export const useMyMatchesStore = create<MyMatchesState>((set) => ({
       const result = await findOrganized({ page: 1, limit: 50 });
       set({ organized: result.data });
     } catch (error) {
-      set({
-        error:
-          (error as { message?: string }).message ??
-          'Erro ao carregar partidas organizadas',
-      });
+      set({ error: extractApiError(error, 'Erro ao carregar partidas organizadas') });
     } finally {
       set({ isLoading: false });
     }
@@ -43,11 +40,7 @@ export const useMyMatchesStore = create<MyMatchesState>((set) => ({
       const result = await findParticipating({ page: 1, limit: 50 });
       set({ participating: result.data });
     } catch (error) {
-      set({
-        error:
-          (error as { message?: string }).message ??
-          'Erro ao carregar partidas participando',
-      });
+      set({ error: extractApiError(error, 'Erro ao carregar partidas participando') });
     } finally {
       set({ isLoading: false });
     }
@@ -66,11 +59,7 @@ export const useMyMatchesStore = create<MyMatchesState>((set) => ({
         participating: participatingRes.data,
       });
     } catch (error) {
-      set({
-        error:
-          (error as { message?: string }).message ??
-          'Erro ao carregar partidas',
-      });
+      set({ error: extractApiError(error, 'Erro ao carregar partidas') });
     } finally {
       set({ isLoading: false });
     }

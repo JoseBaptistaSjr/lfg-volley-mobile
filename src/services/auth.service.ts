@@ -1,5 +1,6 @@
 import { supabase } from '../config/supabase';
 import { Session } from '@supabase/supabase-js';
+import { translateAuthError } from '../utils/auth-messages';
 
 // Serviço de autenticação. Encapsula todas as chamadas ao Supabase Auth.
 // Componentes e stores chamam este service — nunca o supabase diretamente.
@@ -12,7 +13,7 @@ export async function sendVerificationOtp(email: string): Promise<void> {
     options: { shouldCreateUser: true },
   });
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(translateAuthError(error.message));
 }
 
 // Verifica o código OTP recebido por email e inicia a sessão temporária.
@@ -28,7 +29,7 @@ export async function verifyOtp(
   });
 
   if (error || !data.session) {
-    throw new Error(error?.message ?? 'Código inválido ou expirado');
+    throw new Error(translateAuthError(error?.message ?? 'Código inválido ou expirado'));
   }
 
   return data.session;
@@ -43,7 +44,7 @@ export async function signIn(email: string, password: string): Promise<void> {
   });
 
   if (error || !data.session) {
-    throw new Error(error?.message ?? 'Email ou senha incorretos');
+    throw new Error(translateAuthError(error?.message ?? 'Email ou senha inválidos.'));
   }
 }
 
@@ -52,7 +53,7 @@ export async function signIn(email: string, password: string): Promise<void> {
 export async function updatePassword(password: string): Promise<void> {
   const { error } = await supabase.auth.updateUser({ password });
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(translateAuthError(error.message));
 }
 
 // Envia email de recuperação de senha.
@@ -60,12 +61,12 @@ export async function updatePassword(password: string): Promise<void> {
 export async function resetPassword(email: string): Promise<void> {
   const { error } = await supabase.auth.resetPasswordForEmail(email);
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(translateAuthError(error.message));
 }
 
 // Encerra a sessão atual e limpa o SecureStore.
 export async function logout(): Promise<void> {
   const { error } = await supabase.auth.signOut();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(translateAuthError(error.message));
 }
