@@ -96,13 +96,25 @@ export default function MatchDetailScreen() {
 
   const handleJoin = () => {
     if (!id) return;
-    void joinMatch(id)
-      .then(() => {
-        Alert.alert('Você entrou na partida!', 'Sua participação foi registrada com sucesso.');
-      })
-      .catch((error) => {
-        Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
-      });
+    Alert.alert(
+      'Entrar na partida?',
+      'Você será adicionado à lista de participantes desta partida.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Entrar',
+          onPress: () => {
+            void joinMatch(id)
+              .then(() => {
+                Alert.alert('Você entrou na partida!', 'Sua participação foi registrada com sucesso.');
+              })
+              .catch((error) => {
+                Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
+              });
+          },
+        },
+      ],
+    );
   };
 
   const handleLeave = () => {
