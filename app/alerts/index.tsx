@@ -13,6 +13,7 @@ import { useAlertStore } from '../../src/stores/alert.store';
 import { AlertCard } from '../../src/components/alert/AlertCard';
 import { ChipSelect } from '../../src/components/ui/ChipSelect';
 import { EmptyState } from '../../src/components/ui/EmptyState';
+import { Colors } from '../../src/constants/colors';
 
 const MAX_ALERTS = 5;
 const RADIUS_OPTIONS = [5, 10, 15, 25, 50].map((km) => ({
@@ -22,7 +23,7 @@ const RADIUS_OPTIONS = [5, 10, 15, 25, 50].map((km) => ({
 
 // Tela de gerenciamento de alertas "Me Avise".
 export default function AlertsScreen() {
-  const { alerts, isLoading, fetchAlerts, createAlert, updateAlert, deleteAlert } =
+  const { alerts, isLoading, error, fetchAlerts, createAlert, updateAlert, deleteAlert } =
     useAlertStore();
 
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -60,6 +61,31 @@ export default function AlertsScreen() {
       setIsCreating(false);
     }
   }, [createAlert, selectedRadius]);
+
+  // Carregamento inicial — sem dados ainda
+  if (isLoading && alerts.length === 0) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  // Falha de carregamento sem dados em cache — diferenciar de lista vazia
+  if (error && alerts.length === 0) {
+    return (
+      <View style={styles.centered}>
+        <Text style={styles.errorTitle}>Não foi possível carregar seus alertas</Text>
+        <Text style={styles.errorMessage}>{error}</Text>
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={() => void fetchAlerts()}
+        >
+          <Text style={styles.retryText}>Tentar novamente</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   const atLimit = alerts.length >= MAX_ALERTS;
 
@@ -105,14 +131,6 @@ export default function AlertsScreen() {
     </View>
   );
 
-  if (isLoading && alerts.length === 0) {
-    return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
-  }
-
   return (
     <FlatList
       data={alerts}
@@ -146,6 +164,34 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 32,
+  },
+  errorTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  errorMessage: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: 24,
+    lineHeight: 20,
+  },
+  retryButton: {
+    height: 44,
+    paddingHorizontal: 28,
+    backgroundColor: Colors.primary,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  retryText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontWeight: '600',
   },
   list: {
     paddingBottom: 32,
@@ -159,52 +205,52 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.borderLight,
   },
   headerTitle: {
     fontSize: 15,
-    color: '#555',
+    color: Colors.textSecondary,
     fontWeight: '500',
   },
   createButton: {
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 8,
-    backgroundColor: '#1C3461',
+    backgroundColor: Colors.primary,
   },
   createButtonDisabled: {
-    backgroundColor: '#d1d5db',
+    backgroundColor: Colors.disabled,
   },
   createButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 14,
     fontWeight: '600',
   },
   createForm: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.borderLight,
     gap: 8,
   },
   formLabel: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 4,
   },
   formHint: {
     fontSize: 13,
-    color: '#888',
+    color: Colors.textMuted,
     marginTop: 8,
   },
   confirmButton: {
     marginTop: 12,
     height: 44,
     borderRadius: 8,
-    backgroundColor: '#1C3461',
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -212,7 +258,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   confirmButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 15,
     fontWeight: '600',
   },

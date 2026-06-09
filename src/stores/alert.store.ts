@@ -7,6 +7,7 @@ import { extractApiError } from '../utils/error';
 interface AlertState {
   alerts: IAlert[];
   isLoading: boolean;
+  error: string | null;
   fetchAlerts: () => Promise<void>;
   createAlert: (data: ICreateAlert) => Promise<void>;
   updateAlert: (alertId: string, data: IUpdateAlert) => Promise<void>;
@@ -16,14 +17,15 @@ interface AlertState {
 export const useAlertStore = create<AlertState>((set, get) => ({
   alerts: [],
   isLoading: false,
+  error: null,
 
   fetchAlerts: async () => {
     set({ isLoading: true });
     try {
       const alerts = await alertService.findByUser();
-      set({ alerts });
-    } catch {
-      // Falha silenciosa — lista permanece vazia
+      set({ alerts, error: null });
+    } catch (error) {
+      set({ error: extractApiError(error, 'Erro ao carregar alertas') });
     } finally {
       set({ isLoading: false });
     }
