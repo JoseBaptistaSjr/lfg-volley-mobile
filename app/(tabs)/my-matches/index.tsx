@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useMyMatchesStore } from '../../../src/stores/my-matches.store';
 import { MatchListTab } from '../../../src/components/match/MatchListTab';
+import { Colors } from '../../../src/constants/colors';
 
 type TabKey = 'organized' | 'participating';
 
@@ -12,7 +13,7 @@ type TabKey = 'organized' | 'participating';
 export default function MyMatchesScreen() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabKey>('organized');
-  const { organized, participating, isLoading, fetchAll } = useMyMatchesStore();
+  const { organized, participating, isLoading, error, fetchAll } = useMyMatchesStore();
 
   useFocusEffect(
     useCallback(() => {
@@ -24,29 +25,44 @@ export default function MyMatchesScreen() {
     router.push(`/match/${matchId}`);
   };
 
+  const tabBar = (
+    <View style={styles.tabBar}>
+      {(['organized', 'participating'] as TabKey[]).map((tab) => (
+        <TouchableOpacity
+          key={tab}
+          style={styles.tab}
+          onPress={() => setActiveTab(tab)}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === tab && styles.tabTextActive,
+            ]}
+          >
+            {tab === 'organized' ? 'Organizadas' : 'Participando'}
+          </Text>
+          {activeTab === tab && <View style={styles.tabUnderline} />}
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <View style={styles.tabBar}>
-        {(['organized', 'participating'] as TabKey[]).map((tab) => (
-          <TouchableOpacity
-            key={tab}
-            style={styles.tab}
-            onPress={() => setActiveTab(tab)}
-          >
-            <Text
-              style={[
-                styles.tabText,
-                activeTab === tab && styles.tabTextActive,
-              ]}
-            >
-              {tab === 'organized' ? 'Organizadas' : 'Participando'}
-            </Text>
-            {activeTab === tab && <View style={styles.tabUnderline} />}
-          </TouchableOpacity>
-        ))}
-      </View>
+      {tabBar}
 
-      {activeTab === 'organized' ? (
+      {error && !isLoading ? (
+        <View style={styles.centered}>
+          <Text style={styles.errorTitle}>Não foi possível carregar suas partidas</Text>
+          <Text style={styles.errorMessage}>{error}</Text>
+          <TouchableOpacity
+            style={styles.retryButton}
+            onPress={() => void fetchAll()}
+          >
+            <Text style={styles.retryText}>Tentar novamente</Text>
+          </TouchableOpacity>
+        </View>
+      ) : activeTab === 'organized' ? (
         <MatchListTab
           matches={organized}
           isLoading={isLoading}
@@ -70,13 +86,13 @@ export default function MyMatchesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.background,
   },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: Colors.borderLight,
   },
   tab: {
     flex: 1,
@@ -86,11 +102,11 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontSize: 15,
-    color: '#888',
+    color: Colors.textMuted,
     fontWeight: '500',
   },
   tabTextActive: {
-    color: '#1C3461',
+    color: Colors.primary,
     fontWeight: '700',
   },
   tabUnderline: {
@@ -100,6 +116,39 @@ const styles = StyleSheet.create({
     right: 16,
     height: 3,
     borderRadius: 2,
-    backgroundColor: '#1C3461',
+    backgroundColor: Colors.primary,
+  },
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 32,
+  },
+  errorTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.textPrimary,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  errorMessage: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: 24,
+    lineHeight: 20,
+  },
+  retryButton: {
+    height: 44,
+    paddingHorizontal: 28,
+    backgroundColor: Colors.primary,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  retryText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontWeight: '600',
   },
 });
