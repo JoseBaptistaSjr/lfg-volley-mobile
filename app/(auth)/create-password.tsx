@@ -57,12 +57,14 @@ export default function CreatePasswordScreen() {
       setLoading(false);
     } catch (error) {
       const message = (error as Error).message ?? '';
-      const isSessionExpired = message.toLowerCase().includes('auth session missing');
+      // O auth.service.ts traduz "auth session missing" para "Sessão expirada..."
+      // Detectar pela mensagem PT-BR para mostrar o botão de navegação para o login.
+      const isSessionExpired = message.toLowerCase().includes('sessão expirada');
 
       if (isSessionExpired) {
         Alert.alert(
           'Sessão expirada',
-          'Sessão expirada. Volte e verifique seu email novamente.',
+          message,
           [
             {
               text: 'Voltar para login',

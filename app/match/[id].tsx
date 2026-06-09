@@ -9,6 +9,7 @@ import {
   StyleSheet,
   RefreshControl,
 } from 'react-native';
+import { extractApiError } from '../../src/utils/error';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useMatchStore } from '../../src/stores/match.store';
 import { useOrganizerStore } from '../../src/stores/organizer.store';
@@ -96,10 +97,7 @@ export default function MatchDetailScreen() {
   const handleJoin = () => {
     if (!id) return;
     void joinMatch(id).catch((error) => {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao entrar na partida';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
     });
   };
 
@@ -112,10 +110,7 @@ export default function MatchDetailScreen() {
         onPress: () => {
           if (!id) return;
           void leaveMatch(id).catch((error) => {
-            const message =
-              (error as { response?: { data?: { message?: string } } })
-                .response?.data?.message ?? 'Erro ao sair da partida';
-            Alert.alert('Erro', message);
+            Alert.alert('Erro', extractApiError(error, 'Erro ao sair da partida'));
           });
         },
       },

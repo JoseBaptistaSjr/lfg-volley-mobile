@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { Alert } from 'react-native';
 import * as matchPlayerService from '../services/match-player.service';
 import * as matchService from '../services/match.service';
+import { extractApiError } from '../utils/error';
 // getState() acessa store fora de componente — evita closure stale
 import { useMatchStore } from './match.store';
 
@@ -25,10 +26,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
       // Refrescar lista de jogadores — status de pagamento mudou
       await useMatchStore.getState().fetchPlayers(matchId);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao atualizar pagamento';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao atualizar pagamento'));
     } finally {
       set({ isActionLoading: false });
     }
@@ -44,10 +42,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
         useMatchStore.getState().fetchPlayers(matchId),
       ]);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao remover jogador';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao remover jogador'));
     } finally {
       set({ isActionLoading: false });
     }
@@ -59,10 +54,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
       await matchPlayerService.promotePlayer(matchId, userId);
       await useMatchStore.getState().fetchPlayers(matchId);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao promover jogador';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao promover jogador'));
     } finally {
       set({ isActionLoading: false });
     }
@@ -75,10 +67,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
       // Status muda para CANCELLED — refrescar match
       await useMatchStore.getState().fetchOne(matchId);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao cancelar partida';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao cancelar partida'));
     } finally {
       set({ isActionLoading: false });
     }

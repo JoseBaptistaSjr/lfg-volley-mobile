@@ -3,6 +3,7 @@ import { IMatch, IMatchPlayer } from '../types/match.types';
 import { PlayerLevel } from '../constants/enums';
 import * as matchService from '../services/match.service';
 import * as matchPlayerService from '../services/match-player.service';
+import { extractApiError } from '../utils/error';
 
 interface MatchFilters {
   radius_km: number;
@@ -77,9 +78,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
       // REPLACE: substituir lista completa (nova busca ou filtro alterado)
       set({ matches: result.data, meta: result.meta });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao buscar partidas';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao buscar partidas') });
     } finally {
       set({ isLoading: false });
     }
@@ -108,9 +107,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
         meta: result.meta,
       });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao carregar mais';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao carregar mais') });
     } finally {
       set({ isLoading: false });
     }
@@ -123,9 +120,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
       const match = await matchService.findOne(matchId);
       set({ selectedMatch: match });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao buscar partida';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao buscar partida') });
     } finally {
       set({ isLoading: false });
     }
@@ -145,9 +140,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
       const players = await matchPlayerService.listPlayers(matchId);
       set({ players });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao carregar jogadores';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao carregar jogadores') });
     }
   },
 
@@ -163,9 +156,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
       ]);
       set({ selectedMatch: match, players });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao entrar na partida';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao entrar na partida') });
       throw error; // Propagar para o componente exibir Alert
     } finally {
       set({ isLoading: false });
@@ -183,9 +174,7 @@ export const useMatchStore = create<MatchState>((set, get) => ({
       ]);
       set({ selectedMatch: match, players });
     } catch (error) {
-      const message =
-        (error as { message?: string }).message ?? 'Erro ao sair da partida';
-      set({ error: message });
+      set({ error: extractApiError(error, 'Erro ao sair da partida') });
       throw error;
     } finally {
       set({ isLoading: false });

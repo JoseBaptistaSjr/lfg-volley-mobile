@@ -5,6 +5,7 @@ import { supabase } from '../config/supabase';
 // Instância axios centralizada para todas as chamadas ao backend.
 const api = axios.create({
   baseURL: BASE_URL,
+  timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },

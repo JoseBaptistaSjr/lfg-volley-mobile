@@ -38,14 +38,12 @@ export default function RegisterScreen() {
       });
     } catch (error) {
       const message = (error as Error).message ?? '';
-      const isRateLimit = message.toLowerCase().includes('rate limit') ||
-        message.toLowerCase().includes('too many');
+      // auth.service.ts já traduz erros de rate-limit para PT-BR com "Muitas tentativas"
+      const isRateLimit = message.toLowerCase().includes('muitas tentativas');
 
       Alert.alert(
         isRateLimit ? 'Muitas tentativas' : 'Erro ao enviar código',
-        isRateLimit
-          ? 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.'
-          : message || 'Tente novamente em alguns instantes.',
+        message || 'Tente novamente em alguns instantes.',
       );
     } finally {
       setIsLoading(false);
