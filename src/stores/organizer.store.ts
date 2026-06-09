@@ -25,6 +25,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
       await matchPlayerService.updatePayment(matchId, userId);
       // Refrescar lista de jogadores — status de pagamento mudou
       await useMatchStore.getState().fetchPlayers(matchId);
+      Alert.alert('Pagamento atualizado', 'O status de pagamento foi atualizado com sucesso.');
     } catch (error) {
       Alert.alert('Erro', extractApiError(error, 'Erro ao atualizar pagamento'));
     } finally {
@@ -41,6 +42,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
         useMatchStore.getState().fetchOne(matchId),
         useMatchStore.getState().fetchPlayers(matchId),
       ]);
+      Alert.alert('Jogador removido', 'O jogador foi removido da partida.');
     } catch (error) {
       Alert.alert('Erro', extractApiError(error, 'Erro ao remover jogador'));
     } finally {
@@ -53,6 +55,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
     try {
       await matchPlayerService.promotePlayer(matchId, userId);
       await useMatchStore.getState().fetchPlayers(matchId);
+      Alert.alert('Jogador promovido', 'O jogador foi promovido para a lista de participantes.');
     } catch (error) {
       Alert.alert('Erro', extractApiError(error, 'Erro ao promover jogador'));
     } finally {
