@@ -96,9 +96,13 @@ export default function MatchDetailScreen() {
 
   const handleJoin = () => {
     if (!id) return;
-    void joinMatch(id).catch((error) => {
-      Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
-    });
+    void joinMatch(id)
+      .then(() => {
+        Alert.alert('Você entrou na partida!', 'Sua participação foi registrada com sucesso.');
+      })
+      .catch((error) => {
+        Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
+      });
   };
 
   const handleLeave = () => {
@@ -109,9 +113,13 @@ export default function MatchDetailScreen() {
         style: 'destructive',
         onPress: () => {
           if (!id) return;
-          void leaveMatch(id).catch((error) => {
-            Alert.alert('Erro', extractApiError(error, 'Erro ao sair da partida'));
-          });
+          void leaveMatch(id)
+            .then(() => {
+              Alert.alert('Você saiu da partida', 'Sua saída foi registrada com sucesso.');
+            })
+            .catch((error) => {
+              Alert.alert('Erro', extractApiError(error, 'Erro ao sair da partida'));
+            });
         },
       },
     ]);

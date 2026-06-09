@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../src/stores/auth.store';
+import { extractApiError } from '../../src/utils/error';
 import { updateProfile } from '../../src/services/user.service';
 import { ChipSelect } from '../../src/components/ui/ChipSelect';
 import { PlayerLevel, PlayerPosition } from '../../src/constants/enums';
@@ -78,12 +79,13 @@ export default function EditProfileScreen() {
 
       // Atualizar store fora de componente — evita closure stale
       useAuthStore.getState().setUser(result);
-      router.back();
+      Alert.alert(
+        'Perfil atualizado',
+        'Suas informações foram salvas com sucesso.',
+        [{ text: 'OK', onPress: () => router.back() }],
+      );
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao salvar perfil';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao salvar perfil'));
     } finally {
       setIsLoading(false);
     }
