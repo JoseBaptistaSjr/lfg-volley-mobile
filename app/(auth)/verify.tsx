@@ -1,5 +1,5 @@
 import { Colors } from '../../src/constants/colors';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,8 +11,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { verifyOtp } from '../../src/services/auth.service';
+import { verifyOtp, sendVerificationOtp } from '../../src/services/auth.service';
 import { useAuthStore } from '../../src/stores/auth.store';
+
+const RESEND_COOLDOWN_SECONDS = 60;
 
 // Tela de verificação do código OTP recebido por email.
 // O email é passado como parâmetro de rota pela tela de login.
@@ -22,8 +24,33 @@ export default function VerifyScreen() {
   const { email } = useLocalSearchParams<{ email: string }>();
   const { setToken, setSettingPassword } = useAuthStore();
   const router = useRouter();
+
   const [code, setCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Limpar interval ao desmontar o componente
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  const startCooldown = () => {
+    setCooldown(RESEND_COOLDOWN_SECONDS);
+    intervalRef.current = setInterval(() => {
+      setCooldown((prev) => {
+        if (prev <= 1) {
+          clearInterval(intervalRef.current!);
+          intervalRef.current = null;
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
 
   const handleVerify = async () => {
     const trimmedCode = code.trim();
@@ -67,6 +94,35 @@ export default function VerifyScreen() {
     }
   };
 
+  const handleResend = async () => {
+    if (!email) {
+      Alert.alert('Erro', 'Email não encontrado. Volte e informe o email novamente.');
+      return;
+    }
+
+    setIsResending(true);
+
+    try {
+      await sendVerificationOtp(email);
+      startCooldown();
+      Alert.alert('Código reenviado', 'Enviamos um novo código para o seu email.');
+    } catch (error) {
+      Alert.alert(
+        'Erro ao reenviar',
+        (error as Error).message ?? 'Não foi possível reenviar o código. Tente novamente.',
+      );
+    } finally {
+      setIsResending(false);
+    }
+  };
+
+  const resendDisabled = isResending || cooldown > 0 || isLoading;
+  const resendLabel = isResending
+    ? 'Enviando...'
+    : cooldown > 0
+      ? `Reenviar em ${cooldown}s`
+      : 'Reenviar código';
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Verifique seu email</Text>
@@ -86,14 +142,29 @@ export default function VerifyScreen() {
       />
 
       <TouchableOpacity
-        style={[styles.button, isLoading && styles.buttonDisabled]}
+        style={[styles.button, (isLoading || !code.trim()) && styles.buttonDisabled]}
         onPress={handleVerify}
-        disabled={isLoading}
+        disabled={isLoading || !code.trim()}
       >
         {isLoading ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={Colors.white} />
         ) : (
           <Text style={styles.buttonText}>Confirmar código</Text>
+        )}
+      </TouchableOpacity>
+
+      {/* Reenviar código com cooldown */}
+      <TouchableOpacity
+        style={[styles.resendButton, resendDisabled && styles.resendButtonDisabled]}
+        onPress={() => void handleResend()}
+        disabled={resendDisabled}
+      >
+        {isResending ? (
+          <ActivityIndicator size="small" color={Colors.primary} />
+        ) : (
+          <Text style={[styles.resendText, resendDisabled && styles.resendTextDisabled]}>
+            {resendLabel}
+          </Text>
         )}
       </TouchableOpacity>
 
@@ -158,8 +229,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  resendButton: {
+    marginTop: 20,
+    height: 40,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  resendButtonDisabled: {
+    opacity: 0.5,
+  },
+  resendText: {
+    color: Colors.primary,
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  resendTextDisabled: {
+    color: Colors.textMuted,
+  },
   backButton: {
-    marginTop: 16,
+    marginTop: 8,
     alignItems: 'center',
   },
   backButtonText: {
