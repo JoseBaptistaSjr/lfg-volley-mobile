@@ -7,7 +7,10 @@ import {
   ScrollView,
   Alert,
   StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
+import { useHeaderHeight } from '@react-navigation/elements';
 import { LoadingButton } from '../../src/components/ui/LoadingButton';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
@@ -35,6 +38,7 @@ const LEVEL_OPTIONS = [
 // Subcomponentes extraídos: LocationFields, DateTimeFields.
 export default function CreateMatchScreen() {
   const router = useRouter();
+  const headerHeight = useHeaderHeight();
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
@@ -174,6 +178,11 @@ export default function CreateMatchScreen() {
   const showPix = !isNaN(cost) && cost > 0;
 
   return (
+    <KeyboardAvoidingView
+      style={styles.flex}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
+    >
     <ScrollView
       style={styles.scroll}
       contentContainerStyle={styles.container}
@@ -298,10 +307,14 @@ export default function CreateMatchScreen() {
         isLoading={isLoading}
       />
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   scroll: {
     flex: 1,
     backgroundColor: Colors.background,

@@ -8,7 +8,10 @@ import {
   ActivityIndicator,
   Alert,
   StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
+import { useHeaderHeight } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../src/stores/auth.store';
 import { extractApiError } from '../../src/utils/error';
@@ -30,6 +33,7 @@ const POSITION_OPTIONS = Object.entries(POSITION_LABELS).map(
 // Pré-preenche com dados do store. Salva via PATCH /users/me.
 export default function EditProfileScreen() {
   const router = useRouter();
+  const headerHeight = useHeaderHeight();
   const { user } = useAuthStore();
 
   if (!user) {
@@ -92,6 +96,11 @@ export default function EditProfileScreen() {
   };
 
   return (
+    <KeyboardAvoidingView
+      style={styles.flex}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
+    >
     <ScrollView
       style={styles.scroll}
       contentContainerStyle={styles.container}
@@ -142,10 +151,14 @@ export default function EditProfileScreen() {
         )}
       </TouchableOpacity>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
   scroll: {
     flex: 1,
     backgroundColor: '#f5f5f5',

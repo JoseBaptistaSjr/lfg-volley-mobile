@@ -7,6 +7,7 @@ import {
   StyleSheet,
   ScrollView,
   Alert,
+  KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LoadingButton } from '../src/components/ui/LoadingButton';
@@ -95,6 +96,10 @@ export default function OnboardingScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior="padding"
+    >
     <ScrollView
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled"
@@ -137,6 +142,7 @@ export default function OnboardingScreen() {
         isLoading={isLoading}
       />
     </ScrollView>
+    </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
