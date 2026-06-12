@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { registerToken } from '../../services/notification.service';
+import { getDeviceId } from '../../utils/device-id';
 
 // Push remoto foi removido do Expo Go no SDK 53+.
 // Detectar via executionEnvironment e sair silenciosamente.
@@ -48,8 +49,7 @@ async function registerPushToken() {
     const tokenData = await Notifications.getExpoPushTokenAsync();
     const token = tokenData.data;
 
-    const deviceId =
-      Device.deviceName ?? Device.modelName ?? 'unknown-device';
+    const deviceId = await getDeviceId();
 
     await registerToken(token, deviceId);
   } catch {

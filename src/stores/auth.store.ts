@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { IUser } from '../types/user.types';
 import { logout as authLogout } from '../services/auth.service';
 import { getMe } from '../services/user.service';
+import { deactivateToken } from '../services/notification.service';
+import { peekDeviceId } from '../utils/device-id';
 import { supabase } from '../config/supabase';
 
 function computeIsProfileComplete(user: IUser | null): boolean {
@@ -65,6 +67,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }),
 
   logout: async () => {
+    // Desativa o push token ANTES do signOut: a request usa o JWT do Supabase
+    // (injetado pelo interceptor) e após o signOut a sessão deixaria de existir.
+    // Falha aqui não deve impedir o logout nem exibir erro ao usuário.
+    try {
+      const deviceId = await peekDeviceId();
+      if (deviceId) {
+        await deactivateToken(deviceId);
+      }
+    } catch {
+      // Desativação de push é best-effort — ignora falhas (ex.: backend offline).
+    }
+
     await authLogout();
     set({
       token: null,
