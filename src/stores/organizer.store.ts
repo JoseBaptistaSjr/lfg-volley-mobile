@@ -69,6 +69,7 @@ export const useOrganizerStore = create<OrganizerState>((set) => ({
       await matchService.cancel(matchId);
       // Status muda para CANCELLED — refrescar match
       await useMatchStore.getState().fetchOne(matchId);
+      Alert.alert('Partida cancelada', 'A partida foi cancelada com sucesso.');
     } catch (error) {
       Alert.alert('Erro', extractApiError(error, 'Erro ao cancelar partida'));
     } finally {

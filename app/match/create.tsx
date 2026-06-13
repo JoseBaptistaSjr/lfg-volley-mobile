@@ -15,6 +15,7 @@ import { LoadingButton } from '../../src/components/ui/LoadingButton';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import * as matchService from '../../src/services/match.service';
+import { extractApiError } from '../../src/utils/error';
 import { ChipSelect } from '../../src/components/ui/ChipSelect';
 import { LocationFields } from '../../src/components/match/LocationFields';
 import { DateTimeFields } from '../../src/components/match/DateTimeFields';
@@ -165,10 +166,7 @@ export default function CreateMatchScreen() {
 
       router.replace(`/match/${result.id}`);
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } }).response
-          ?.data?.message ?? 'Erro ao criar partida. Tente novamente.';
-      Alert.alert('Erro', message);
+      Alert.alert('Erro', extractApiError(error, 'Erro ao criar partida'));
     } finally {
       setIsLoading(false);
     }
