@@ -46,13 +46,28 @@ async function registerPushToken() {
 
     if (finalStatus !== 'granted') return;
 
-    const tokenData = await Notifications.getExpoPushTokenAsync();
+    // projectId é obrigatório em builds EAS (dev client e produção).
+    // Preenchido em app.json → extra.eas.projectId ao rodar `eas init`.
+    const projectId =
+      Constants.expoConfig?.extra?.eas?.projectId ??
+      Constants.easConfig?.projectId;
+
+    if (!projectId) {
+      __DEV__ &&
+        console.warn(
+          '[PushNotificationRegistrar] projectId do EAS ausente — rode `eas init`',
+        );
+      return;
+    }
+
+    const tokenData = await Notifications.getExpoPushTokenAsync({ projectId });
     const token = tokenData.data;
 
     const deviceId = await getDeviceId();
 
     await registerToken(token, deviceId);
-  } catch {
-    __DEV__ && console.warn('[PushNotificationRegistrar] Falha ao registrar token');
+  } catch (error) {
+    __DEV__ &&
+      console.warn('[PushNotificationRegistrar] Falha ao registrar token', error);
   }
 }
