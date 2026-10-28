@@ -1,0 +1,157 @@
+# Falta 1 — Mobile
+
+[![CI](https://github.com/JoseBaptistaSjr/lfg-volley-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseBaptistaSjr/lfg-volley-mobile/actions/workflows/ci.yml)
+![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+🇧🇷 [Leia em português](README.pt-BR.md)
+
+**Falta 1** ("one player short" in Brazilian slang) is a mobile app that helps amateur volleyball players find nearby pickup games, fill empty spots and rate each other after playing.
+
+**Find → Join → Play → Rate → Repeat.**
+
+> ⚙️ Backend API: [lfg-volley-backend](https://github.com/JoseBaptistaSjr/lfg-volley-backend)
+
+<!--
+  Screenshots: add images to docs/screenshots/ and uncomment this block.
+  <p align="center">
+    <img src="docs/screenshots/home.png" width="220" alt="Home" />
+    <img src="docs/screenshots/match.png" width="220" alt="Match details" />
+    <img src="docs/screenshots/create.png" width="220" alt="Create match" />
+  </p>
+-->
+
+---
+
+## Features
+
+|                        |                                                                                                                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nearby games**       | List of upcoming matches around your location, with radius and skill-level filters, pull-to-refresh and infinite scroll                                                       |
+| **Join or wait**       | One-tap join with a confirmation step. When a match is full, you join the waitlist and are promoted automatically when a spot opens                                           |
+| **Organize**           | Create a match (2x2 to 6x6, min/max players, cost per player, Pix key, WhatsApp group). Then manage it: payment checklist, remove players, promote from the waitlist, cancel  |
+| **Fair play**          | Leaving close to game time counts as a no-show, and the app warns you _before_ you confirm. Post-match blind ratings cover skill (relative to the declared level) and conduct |
+| **Profile**            | Positions and level from onboarding, plus public stats: games played, skill and conduct votes, and a "usually cancels" badge                                                  |
+| **"Notify me" alerts** | Get a push notification when a match is created within a radius you choose                                                                                                    |
+| **Push notifications** | Match confirmed, spot opened, removed or cancelled. Tapping a notification opens the match, even from a cold start                                                            |
+| **Privacy**            | The Pix key and WhatsApp link only show up for confirmed players                                                                                                              |
+
+## Engineering highlights
+
+- **Predictable async state.** The match store keeps a separate indicator for each context: first load, pull-to-refresh, pagination, details and mutations. A join therefore never triggers the list spinner, and late responses are discarded, so quickly switching filters or jumping between matches through a notification never shows stale data.
+- **Business rules as pure functions.** Join/leave eligibility, no-show warnings, rating eligibility and match-form validation (including Brazilian money input like `15,50`) live in `src/utils` and are unit-tested.
+- **Secure session storage.** The Supabase session is stored in the device keychain/keystore through a chunking adapter, because the session JSON is larger than SecureStore's 2 KB per-value limit. No AsyncStorage is involved.
+- **Explicit UI states.** Location permission denied, permanently blocked, GPS unavailable, network error and empty results each get their own screen with a way out (retry, open settings, create a match).
+- **One design system.** Every color comes from a single palette, and form fields, empty and error states are shared components.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Screens["Screens<br/>(Expo Router, app/)"]
+    Stores["Zustand stores<br/>auth · match · my-matches<br/>organizer · rating · alert"]
+    Services["Services<br/>(one per domain)"]
+    Axios["Axios instance<br/>JWT + 401 interceptors"]
+    Supabase["Supabase Auth SDK<br/>session in SecureStore"]
+    API["NestJS API"]
+
+    Screens --> Stores --> Services --> Axios --> API
+    Axios -. "access token" .-> Supabase
+    Screens -- "login / OTP / password" --> Supabase
+```
+
+- **Screens** render state and call store actions. They never call HTTP directly.
+- **Stores** own state and loading/error flags.
+- **Services** are thin, typed wrappers around the REST API and never hold state.
+- **Navigation guard** (`useAuthRedirect`): signed out → login; signed in with an incomplete profile → onboarding; otherwise → tabs.
+
+```mermaid
+flowchart LR
+    Login --> Home
+    Register --> Verify["Verify e-mail<br/>(6-digit code)"] --> Password["Create password"] --> Onboarding["Onboarding<br/>city · level · positions"] --> Home
+    Home["Home<br/>nearby matches"] --> Match["Match details"]
+    Home --> Create["Create match"] --> Match
+    Tabs["My matches · Profile · Alerts"] --> Match
+```
+
+## Tech stack
+
+Expo SDK 54 · React Native 0.81 (New Architecture) · TypeScript · Expo Router · Zustand · Axios · Supabase Auth · Expo Notifications · Expo Location · Jest (`jest-expo`) + React Native Testing Library · ESLint + Prettier
+
+---
+
+## Getting started
+
+**Requirements:** Node 20, the [backend](https://github.com/JoseBaptistaSjr/lfg-volley-backend) running locally or deployed, and a Supabase project.
+
+```bash
+npm install
+cp .env.example .env     # API URL + Supabase URL and anon key
+npx expo start           # open with Expo Go or an emulator
+```
+
+| Variable                        | Description                                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_API_URL`           | Backend base URL, e.g. `http://192.168.0.10:3000/api/v1` (use your machine's LAN IP on a physical device) |
+| `EXPO_PUBLIC_SUPABASE_URL`      | Supabase project URL                                                                                      |
+| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key                                                                                         |
+
+Expo Go covers everything except remote push notifications, which were removed from Expo Go in SDK 53 and need an EAS build.
+
+## Quality
+
+```bash
+npm run lint           # ESLint (eslint-config-expo)
+npm run format:check   # Prettier
+npm run typecheck      # tsc --noEmit
+npm test               # 60 tests: business rules, stores, secure storage, components
+npm run doctor         # dependencies aligned with the Expo SDK
+```
+
+CI runs all of the above on every push and pull request, plus a production Android bundle (Metro + Hermes) to catch build breaks early.
+
+## Building the APK
+
+Builds run on EAS. The `preview` profile produces an installable APK, and `production` produces an AAB for the Play Store. The full guide covers environment variables, Firebase Cloud Messaging for Android push and how to test push end to end. It's in Portuguese: [`docs/build-and-push.md`](docs/build-and-push.md).
+
+```bash
+npx eas-cli build --profile preview --platform android
+```
+
+---
+
+## Project structure
+
+```
+app/                     # Expo Router routes
+├── (auth)/              # login, register, verify, create-password, forgot-password
+├── (tabs)/              # home, my-matches, profile
+├── match/               # create, [id]
+├── alerts/              # "notify me" alerts
+├── profile/edit.tsx
+└── onboarding.tsx
+src/
+├── components/          # ui/ (shared), match/, alert/, providers/ (push)
+├── config/              # Supabase client, chunked SecureStore adapter
+├── constants/           # palette, enums mirrored from the API, labels
+├── hooks/               # useAuthRedirect, useCurrentLocation
+├── services/            # one typed service per API domain
+├── stores/              # Zustand stores
+├── types/
+└── utils/               # pure, tested business rules
+```
+
+## AI-assisted, spec-driven workflow
+
+This app was built with [Claude Code](https://claude.com/claude-code), working from a written spec and under human direction:
+
+- **[`CLAUDE.md`](CLAUDE.md)** is the operational spec: conventions, folder structure, state and service rules, the API contract, a roadmap with acceptance criteria and explicit guardrails (no `any`, no HTTP calls outside services, no components over 200 lines).
+- **[`PROMPTS.md`](PROMPTS.md)** keeps the structured prompts used for each stage. Each one has the same sections: context, goal, constraints (git, line limits, platform-specific behaviour, things _not_ to remove), expected output and acceptance criteria. The prompts were drafted and then self-reviewed for ambiguity before execution.
+- **Decisions are recorded first**, in [`docs/technical-decisions.md`](docs/technical-decisions.md) (Portuguese).
+- **One stage per branch and pull request**, reviewed and merged by a human.
+
+## License
+
+[MIT](LICENSE) © José Baptista
