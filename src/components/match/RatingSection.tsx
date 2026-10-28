@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   },
   playerSection: {
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: Colors.borderLight,
     paddingTop: 14,
     marginTop: 6,
   },
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   submitButton: {
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 4,

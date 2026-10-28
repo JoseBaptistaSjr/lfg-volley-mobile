@@ -90,18 +90,18 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 6,
     marginTop: 12,
   },
   input: {
     height: 44,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
     fontSize: 15,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   coordsRow: {
     flexDirection: 'row',
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   },
   coordsText: {
     fontSize: 13,
-    color: '#666',
+    color: Colors.textSecondary,
     flex: 1,
   },
   locationButton: {

@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avatarText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
   waitlistBadge: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
@@ -232,21 +232,21 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   paymentPaid: {
-    backgroundColor: '#d1fae5',
+    backgroundColor: Colors.badgeConfirmedBg,
   },
   paymentPending: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
   },
   paymentText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.badgeText,
   },
   iconButton: {
     width: 28,
     height: 28,
     borderRadius: 6,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   },
   iconButtonText: {
     fontSize: 14,
-    color: '#374151',
+    color: Colors.badgeText,
     fontWeight: '700',
   },
 });

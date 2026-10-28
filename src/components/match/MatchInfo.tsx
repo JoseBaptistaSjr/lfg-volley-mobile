@@ -299,14 +299,14 @@ const styles = StyleSheet.create({
   whatsappButton: {
     paddingVertical: 14,
     borderRadius: 10,
-    backgroundColor: '#dcfce7',
+    backgroundColor: Colors.successBg,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#86efac',
+    borderColor: Colors.successBorder,
   },
   whatsappButtonText: {
     fontSize: 15,
-    color: '#166534',
+    color: Colors.successText,
     fontWeight: '700',
   },
 });

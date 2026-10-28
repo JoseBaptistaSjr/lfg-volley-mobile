@@ -24,6 +24,10 @@ export const Colors = {
   error: '#EF4444',
   danger: '#dc2626', // Vermelho ações destrutivas — mais escuro que error
   success: '#22C55E',
+  successBg: '#DCFCE7',
+  successBorder: '#86EFAC',
+  successText: '#166534',
+  errorOnDark: '#FCA5A5', // Mensagens de erro sobre fundo navy (login)
 
   // Estados
   disabled: '#d1d5db',
@@ -32,5 +36,6 @@ export const Colors = {
   badgeConfirmedBg: '#D1FAE5',
   badgeCancelledBg: '#FEE2E2',
   badgeClosedBg: '#F3F4F6',
+  badgeWarningBg: '#FEF3C7',
   badgeText: '#374151',
 };

@@ -1,3 +1,4 @@
+import { Colors } from '../../constants/colors';
 import { useState } from 'react';
 import {
   View,
@@ -134,21 +135,21 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 6,
     marginTop: 12,
   },
   dateButton: {
     height: 44,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
     justifyContent: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   dateButtonText: {
     fontSize: 15,
-    color: '#333',
+    color: Colors.textPrimary,
   },
 });

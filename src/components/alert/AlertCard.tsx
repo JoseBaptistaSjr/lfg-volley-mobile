@@ -102,15 +102,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   badgeActive: {
-    backgroundColor: '#d1fae5',
+    backgroundColor: Colors.badgeConfirmedBg,
   },
   badgeInactive: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
   },
   badgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.badgeText,
   },
   actions: {
     flexDirection: 'row',
@@ -123,21 +123,21 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   toggleOn: {
-    backgroundColor: '#d1fae5',
+    backgroundColor: Colors.badgeConfirmedBg,
   },
   toggleOff: {
-    backgroundColor: '#fef3c7',
+    backgroundColor: Colors.badgeWarningBg,
   },
   toggleText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.badgeText,
   },
   deleteButton: {
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#fee2e2',
+    backgroundColor: Colors.badgeCancelledBg,
     alignItems: 'center',
     justifyContent: 'center',
   },

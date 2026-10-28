@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   errorText: {
-    color: '#fca5a5',
+    color: Colors.errorOnDark,
     fontSize: 14,
     marginBottom: 4,
   },
