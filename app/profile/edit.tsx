@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,
@@ -14,6 +13,7 @@ import {
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../src/stores/auth.store';
+import { IUser } from '../../src/types/user.types';
 import { extractApiError } from '../../src/utils/error';
 import { updateProfile } from '../../src/services/user.service';
 import { ChipSelect } from '../../src/components/ui/ChipSelect';
@@ -32,14 +32,19 @@ const POSITION_OPTIONS = Object.entries(POSITION_LABELS).map(
 // Tela de edição de perfil.
 // Pré-preenche com dados do store. Salva via PATCH /users/me.
 export default function EditProfileScreen() {
-  const router = useRouter();
-  const headerHeight = useHeaderHeight();
   const { user } = useAuthStore();
 
-  if (!user) {
-    router.back();
-    return null;
-  }
+  // Sem usuário (sessão encerrada), o useAuthRedirect do layout raiz
+  // redireciona para o login. Guard separado do formulário para que os
+  // hooks do formulário sejam sempre chamados na mesma ordem.
+  if (!user) return null;
+
+  return <EditProfileForm user={user} />;
+}
+
+function EditProfileForm({ user }: { user: IUser }) {
+  const router = useRouter();
+  const headerHeight = useHeaderHeight();
 
   const [name, setName] = useState(user.name);
   const [city, setCity] = useState(user.city ?? '');

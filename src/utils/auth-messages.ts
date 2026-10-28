@@ -3,7 +3,7 @@
 // Usar correspondência parcial (includes) para tolerar variações de capitalização
 // e mensagens compostas que o Supabase possa emitir.
 
-const AUTH_ERROR_MAP: Array<{ match: string; message: string }> = [
+const AUTH_ERROR_MAP: { match: string; message: string }[] = [
   {
     match: 'invalid login credentials',
     message: 'Email ou senha inválidos.',

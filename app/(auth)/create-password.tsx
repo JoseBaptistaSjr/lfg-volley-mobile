@@ -1,7 +1,6 @@
 import { Colors } from '../../src/constants/colors';
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,

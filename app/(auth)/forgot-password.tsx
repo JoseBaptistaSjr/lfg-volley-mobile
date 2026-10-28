@@ -1,5 +1,5 @@
 import { Colors } from '../../src/constants/colors';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -12,7 +12,7 @@ export default function ForgotPasswordScreen() {
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <Text style={styles.title}>Recuperar senha</Text>
       <Text style={styles.message}>
-        Para redefinir sua senha, use a opção "Criar conta" com o mesmo email.
+        Para redefinir sua senha, use a opção “Criar conta” com o mesmo email.
         Você receberá um código de verificação e poderá criar uma nova senha.
       </Text>
 

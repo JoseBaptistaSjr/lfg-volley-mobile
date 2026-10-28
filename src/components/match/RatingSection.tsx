@@ -17,13 +17,13 @@ interface PlayerVote {
   conduct?: ConductVote;
 }
 
-const SKILL_OPTIONS: Array<{ label: string; value: SkillVote }> = [
+const SKILL_OPTIONS: { label: string; value: SkillVote }[] = [
   { label: 'Abaixo', value: SkillVote.BELOW },
   { label: 'Equilibrado', value: SkillVote.BALANCED },
   { label: 'Acima', value: SkillVote.ABOVE },
 ];
 
-const CONDUCT_OPTIONS: Array<{ label: string; value: ConductVote }> = [
+const CONDUCT_OPTIONS: { label: string; value: ConductVote }[] = [
   { label: '👍', value: ConductVote.UP },
   { label: '👎', value: ConductVote.DOWN },
 ];

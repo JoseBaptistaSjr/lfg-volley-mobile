@@ -13,7 +13,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { signIn } from '../../src/services/auth.service';
-import { LoadingButton } from '../../src/components/ui/LoadingButton';
 
 export default function LoginScreen() {
   const router = useRouter();

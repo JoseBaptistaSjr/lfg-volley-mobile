@@ -26,9 +26,10 @@ export function useAuthRedirect() {
   } = useAuthStore();
 
   // Carrega sessão persistida no boot do app
+  // initializeAuth é estável (action do Zustand) — roda uma vez no mount
   useEffect(() => {
-    initializeAuth();
-  }, []);
+    void initializeAuth();
+  }, [initializeAuth]);
 
   // Escuta mudanças de sessão do Supabase SDK em tempo real.
   // IMPORTANTE: usar useAuthStore.getState() dentro do callback para evitar
@@ -102,7 +103,14 @@ export function useAuthRedirect() {
     if (inAuthGroup || inOnboarding) {
       router.replace('/(tabs)/home');
     }
-  }, [isAuthenticated, isLoading, isProfileComplete, isSettingPassword, segments]);
+  }, [
+    isAuthenticated,
+    isLoading,
+    isProfileComplete,
+    isSettingPassword,
+    segments,
+    router,
+  ]);
 
   return {
     isLoading,
