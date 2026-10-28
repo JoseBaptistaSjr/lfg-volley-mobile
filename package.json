@@ -59,5 +59,8 @@
     "testPathIgnorePatterns": [
       "/node_modules/"
     ]
-  }
+  },
+  "license": "MIT",
+  "author": "José Baptista",
+  "description": "Falta 1 — mobile app for amateur volleyball matchmaking (Expo / React Native)"
 }
