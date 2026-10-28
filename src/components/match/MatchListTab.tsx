@@ -44,9 +44,7 @@ export function MatchListTab({
       refreshControl={
         <RefreshControl refreshing={isLoading} onRefresh={onRefresh} />
       }
-      ListEmptyComponent={
-        <EmptyState icon="📋" title={emptyMessage} />
-      }
+      ListEmptyComponent={<EmptyState icon="📋" title={emptyMessage} />}
       contentContainerStyle={
         matches.length === 0 ? styles.emptyList : undefined
       }

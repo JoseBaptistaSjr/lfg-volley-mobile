@@ -20,10 +20,7 @@ import { PlayerList } from '../../src/components/match/PlayerList';
 import { OrganizerActions } from '../../src/components/match/OrganizerActions';
 import { RatingSection } from '../../src/components/match/RatingSection';
 import { MatchStatus } from '../../src/constants/enums';
-import {
-  isMatchPast,
-  getActivePlayerInMatch,
-} from '../../src/utils/match';
+import { isMatchPast, getActivePlayerInMatch } from '../../src/utils/match';
 
 // Tela de detalhe da partida.
 export default function MatchDetailScreen() {
@@ -59,10 +56,7 @@ export default function MatchDetailScreen() {
   useLayoutEffect(() => {
     if (selectedMatch) {
       navigation.setOptions({
-        title:
-          selectedMatch.title ??
-          selectedMatch.location_name ??
-          'Detalhes',
+        title: selectedMatch.title ?? selectedMatch.location_name ?? 'Detalhes',
       });
     }
   }, [selectedMatch, navigation]);
@@ -106,10 +100,16 @@ export default function MatchDetailScreen() {
           onPress: () => {
             void joinMatch(id)
               .then(() => {
-                Alert.alert('Você entrou na partida!', 'Sua participação foi registrada com sucesso.');
+                Alert.alert(
+                  'Você entrou na partida!',
+                  'Sua participação foi registrada com sucesso.',
+                );
               })
               .catch((error) => {
-                Alert.alert('Erro', extractApiError(error, 'Erro ao entrar na partida'));
+                Alert.alert(
+                  'Erro',
+                  extractApiError(error, 'Erro ao entrar na partida'),
+                );
               });
           },
         },
@@ -127,10 +127,16 @@ export default function MatchDetailScreen() {
           if (!id) return;
           void leaveMatch(id)
             .then(() => {
-              Alert.alert('Você saiu da partida', 'Sua saída foi registrada com sucesso.');
+              Alert.alert(
+                'Você saiu da partida',
+                'Sua saída foi registrada com sucesso.',
+              );
             })
             .catch((error) => {
-              Alert.alert('Erro', extractApiError(error, 'Erro ao sair da partida'));
+              Alert.alert(
+                'Erro',
+                extractApiError(error, 'Erro ao sair da partida'),
+              );
             });
         },
       },
@@ -149,7 +155,10 @@ export default function MatchDetailScreen() {
     return (
       <View style={styles.centered}>
         <Text style={styles.errorText}>{error}</Text>
-        <TouchableOpacity style={styles.retryButton} onPress={() => void loadData()}>
+        <TouchableOpacity
+          style={styles.retryButton}
+          onPress={() => void loadData()}
+        >
           <Text style={styles.retryText}>Tentar novamente</Text>
         </TouchableOpacity>
       </View>

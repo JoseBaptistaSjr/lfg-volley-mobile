@@ -54,8 +54,7 @@ export default function NotificationHandler() {
       lastHandledId = responseId;
 
       const data = response.notification.request.content.data as
-        | Record<string, string>
-        | undefined;
+        Record<string, string> | undefined;
 
       const matchId = data?.matchId;
       if (matchId) {
@@ -65,7 +64,9 @@ export default function NotificationHandler() {
 
     // App aberto pelo toque na notificação (cold start): o evento aconteceu
     // antes deste componente montar, então o listener abaixo não o recebe.
-    void Notifications.getLastNotificationResponseAsync().then(openFromResponse);
+    void Notifications.getLastNotificationResponseAsync().then(
+      openFromResponse,
+    );
 
     const tapSub =
       Notifications.addNotificationResponseReceivedListener(openFromResponse);

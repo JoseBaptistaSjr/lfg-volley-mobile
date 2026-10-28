@@ -29,7 +29,9 @@ export async function verifyOtp(
   });
 
   if (error || !data.session) {
-    throw new Error(translateAuthError(error?.message ?? 'Código inválido ou expirado'));
+    throw new Error(
+      translateAuthError(error?.message ?? 'Código inválido ou expirado'),
+    );
   }
 
   return data.session;
@@ -44,7 +46,9 @@ export async function signIn(email: string, password: string): Promise<void> {
   });
 
   if (error || !data.session) {
-    throw new Error(translateAuthError(error?.message ?? 'Email ou senha inválidos.'));
+    throw new Error(
+      translateAuthError(error?.message ?? 'Email ou senha inválidos.'),
+    );
   }
 }
 

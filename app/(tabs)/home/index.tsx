@@ -164,18 +164,20 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.filtersContainer}>
-      <Text style={styles.filterLabel}>Nível</Text>
-      <ChipSelect
-        options={LEVEL_OPTIONS}
-        selected={filters.level ? [filters.level] : ['']}
-        onToggle={handleLevelChange}
-      />
-      <Text style={[styles.filterLabel, styles.filterLabelSpacing]}>Raio</Text>
-      <ChipSelect
-        options={RADIUS_OPTIONS}
-        selected={[String(filters.radius_km)]}
-        onToggle={handleRadiusChange}
-      />
+        <Text style={styles.filterLabel}>Nível</Text>
+        <ChipSelect
+          options={LEVEL_OPTIONS}
+          selected={filters.level ? [filters.level] : ['']}
+          onToggle={handleLevelChange}
+        />
+        <Text style={[styles.filterLabel, styles.filterLabelSpacing]}>
+          Raio
+        </Text>
+        <ChipSelect
+          options={RADIUS_OPTIONS}
+          selected={[String(filters.radius_km)]}
+          onToggle={handleRadiusChange}
+        />
       </View>
     </View>
   );

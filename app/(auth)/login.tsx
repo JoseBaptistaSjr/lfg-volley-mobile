@@ -44,87 +44,94 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior="padding"
-      >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-      {/* Logo */}
-      <View style={styles.logoArea}>
-        <Text style={styles.logoEmoji}>🏐</Text>
-        <Text style={styles.logoTitle}>FALTA 1</Text>
-        <Text style={styles.logoSubtitle}>Encontre sua próxima partida</Text>
-      </View>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Logo */}
+          <View style={styles.logoArea}>
+            <Text style={styles.logoEmoji}>🏐</Text>
+            <Text style={styles.logoTitle}>FALTA 1</Text>
+            <Text style={styles.logoSubtitle}>
+              Encontre sua próxima partida
+            </Text>
+          </View>
 
-      {/* Form */}
-      <View style={styles.formArea}>
-        <TextInput
-          style={styles.input}
-          placeholder="seu@email.com"
-          placeholderTextColor="rgba(255,255,255,0.5)"
-          value={email}
-          onChangeText={(v) => { setEmail(v); setLoginError(null); }}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={!isLoading}
-        />
+          {/* Form */}
+          <View style={styles.formArea}>
+            <TextInput
+              style={styles.input}
+              placeholder="seu@email.com"
+              placeholderTextColor="rgba(255,255,255,0.5)"
+              value={email}
+              onChangeText={(v) => {
+                setEmail(v);
+                setLoginError(null);
+              }}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              editable={!isLoading}
+            />
 
-        <TextInput
-          style={styles.input}
-          placeholder="Senha"
-          placeholderTextColor="rgba(255,255,255,0.5)"
-          value={password}
-          onChangeText={(v) => { setPassword(v); setLoginError(null); }}
-          secureTextEntry
-          autoCapitalize="none"
-          editable={!isLoading}
-        />
+            <TextInput
+              style={styles.input}
+              placeholder="Senha"
+              placeholderTextColor="rgba(255,255,255,0.5)"
+              value={password}
+              onChangeText={(v) => {
+                setPassword(v);
+                setLoginError(null);
+              }}
+              secureTextEntry
+              autoCapitalize="none"
+              editable={!isLoading}
+            />
 
-        {loginError !== null && (
-          <View style={styles.errorContainer}>
-            <Text style={styles.errorText}>{loginError}</Text>
-            <TouchableOpacity onPress={() => router.push('/(auth)/forgot-password')}>
-              <Text style={styles.errorLink}>
-                Esqueceu a senha? Toque aqui.
+            {loginError !== null && (
+              <View style={styles.errorContainer}>
+                <Text style={styles.errorText}>{loginError}</Text>
+                <TouchableOpacity
+                  onPress={() => router.push('/(auth)/forgot-password')}
+                >
+                  <Text style={styles.errorLink}>
+                    Esqueceu a senha? Toque aqui.
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
+
+            {/* Botão principal — ouro com texto navy */}
+            <TouchableOpacity
+              style={[styles.primaryButton, isLoading && styles.buttonDisabled]}
+              onPress={() => void handleSignIn()}
+              disabled={isLoading}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.primaryButtonText}>
+                {isLoading ? 'Entrando...' : 'Entrar'}
               </Text>
             </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.outlineButton}
+              onPress={() => router.push('/(auth)/register')}
+              disabled={isLoading}
+            >
+              <Text style={styles.outlineButtonText}>Criar conta</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.linkButton}
+              onPress={() => router.push('/(auth)/forgot-password')}
+              disabled={isLoading}
+            >
+              <Text style={styles.linkButtonText}>Esqueci minha senha</Text>
+            </TouchableOpacity>
           </View>
-        )}
-
-        {/* Botão principal — ouro com texto navy */}
-        <TouchableOpacity
-          style={[styles.primaryButton, isLoading && styles.buttonDisabled]}
-          onPress={() => void handleSignIn()}
-          disabled={isLoading}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.primaryButtonText}>
-            {isLoading ? 'Entrando...' : 'Entrar'}
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.outlineButton}
-          onPress={() => router.push('/(auth)/register')}
-          disabled={isLoading}
-        >
-          <Text style={styles.outlineButtonText}>Criar conta</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.linkButton}
-          onPress={() => router.push('/(auth)/forgot-password')}
-          disabled={isLoading}
-        >
-          <Text style={styles.linkButtonText}>Esqueci minha senha</Text>
-        </TouchableOpacity>
-      </View>
-      </ScrollView>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

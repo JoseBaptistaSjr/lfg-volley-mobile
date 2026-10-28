@@ -2,10 +2,7 @@ import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { IMatchPlayer } from '../../types/match.types';
 import { Colors } from '../../constants/colors';
 import { PaymentStatus } from '../../constants/enums';
-import {
-  getConfirmedPlayers,
-  getWaitlistPlayers,
-} from '../../utils/match';
+import { getConfirmedPlayers, getWaitlistPlayers } from '../../utils/match';
 
 interface PlayerListProps {
   players: IMatchPlayer[];
@@ -45,18 +42,14 @@ function PlayerRow({
   const isWaitlist = player.position !== null;
 
   const handleRemove = () => {
-    Alert.alert(
-      'Remover jogador?',
-      `Remover ${player.user.name} da partida?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Remover',
-          style: 'destructive',
-          onPress: () => onRemove?.(matchId, player.user.id),
-        },
-      ],
-    );
+    Alert.alert('Remover jogador?', `Remover ${player.user.name} da partida?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Remover',
+        style: 'destructive',
+        onPress: () => onRemove?.(matchId, player.user.id),
+      },
+    ]);
   };
 
   return (
@@ -136,9 +129,7 @@ export function PlayerList({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.sectionHeader}>
-        Confirmados ({confirmed.length})
-      </Text>
+      <Text style={styles.sectionHeader}>Confirmados ({confirmed.length})</Text>
       {confirmed.map((p) => (
         <PlayerRow
           key={p.id}

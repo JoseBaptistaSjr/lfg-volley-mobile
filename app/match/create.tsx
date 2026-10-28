@@ -181,130 +181,130 @@ export default function CreateMatchScreen() {
       behavior="padding"
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={styles.label}>Título (opcional)</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Ex: Vôlei da quinta"
-        value={title}
-        onChangeText={setTitle}
-        editable={!isLoading}
-      />
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Text style={styles.label}>Título (opcional)</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Ex: Vôlei da quinta"
+          value={title}
+          onChangeText={setTitle}
+          editable={!isLoading}
+        />
 
-      <Text style={styles.label}>Modalidade *</Text>
-      <ChipSelect
-        options={MODALITY_OPTIONS}
-        selected={modality ? [modality] : []}
-        onToggle={handleModalityChange}
-      />
+        <Text style={styles.label}>Modalidade *</Text>
+        <ChipSelect
+          options={MODALITY_OPTIONS}
+          selected={modality ? [modality] : []}
+          onToggle={handleModalityChange}
+        />
 
-      <LocationFields
-        locationName={locationName}
-        locationAddress={locationAddress}
-        locationUrl={locationUrl}
-        latitude={latitude}
-        longitude={longitude}
-        isLoadingLocation={isLoadingLocation}
-        onChangeLocationName={setLocationName}
-        onChangeLocationAddress={setLocationAddress}
-        onChangeLocationUrl={setLocationUrl}
-        onUseCurrentLocation={() => void obtainLocation()}
-        disabled={isLoading}
-      />
+        <LocationFields
+          locationName={locationName}
+          locationAddress={locationAddress}
+          locationUrl={locationUrl}
+          latitude={latitude}
+          longitude={longitude}
+          isLoadingLocation={isLoadingLocation}
+          onChangeLocationName={setLocationName}
+          onChangeLocationAddress={setLocationAddress}
+          onChangeLocationUrl={setLocationUrl}
+          onUseCurrentLocation={() => void obtainLocation()}
+          disabled={isLoading}
+        />
 
-      <DateTimeFields
-        scheduledAt={scheduledAt}
-        confirmationDeadline={confirmationDeadline}
-        onChangeScheduledAt={setScheduledAt}
-        onChangeConfirmationDeadline={setConfirmationDeadline}
-        disabled={isLoading}
-      />
+        <DateTimeFields
+          scheduledAt={scheduledAt}
+          confirmationDeadline={confirmationDeadline}
+          onChangeScheduledAt={setScheduledAt}
+          onChangeConfirmationDeadline={setConfirmationDeadline}
+          disabled={isLoading}
+        />
 
-      <View style={styles.row}>
-        <View style={styles.halfField}>
-          <Text style={styles.label}>Min. jogadores *</Text>
-          <TextInput
-            style={styles.input}
-            value={minPlayers}
-            onChangeText={setMinPlayers}
-            keyboardType="number-pad"
-            editable={!isLoading}
-          />
+        <View style={styles.row}>
+          <View style={styles.halfField}>
+            <Text style={styles.label}>Min. jogadores *</Text>
+            <TextInput
+              style={styles.input}
+              value={minPlayers}
+              onChangeText={setMinPlayers}
+              keyboardType="number-pad"
+              editable={!isLoading}
+            />
+          </View>
+          <View style={styles.halfField}>
+            <Text style={styles.label}>Max. jogadores *</Text>
+            <TextInput
+              style={styles.input}
+              value={maxPlayers}
+              onChangeText={setMaxPlayers}
+              keyboardType="number-pad"
+              editable={!isLoading}
+            />
+          </View>
         </View>
-        <View style={styles.halfField}>
-          <Text style={styles.label}>Max. jogadores *</Text>
-          <TextInput
-            style={styles.input}
-            value={maxPlayers}
-            onChangeText={setMaxPlayers}
-            keyboardType="number-pad"
-            editable={!isLoading}
-          />
-        </View>
-      </View>
 
-      <Text style={styles.label}>Nível (opcional)</Text>
-      <ChipSelect
-        options={LEVEL_OPTIONS}
-        selected={levelFilter ? [levelFilter] : ['']}
-        onToggle={handleLevelChange}
-      />
+        <Text style={styles.label}>Nível (opcional)</Text>
+        <ChipSelect
+          options={LEVEL_OPTIONS}
+          selected={levelFilter ? [levelFilter] : ['']}
+          onToggle={handleLevelChange}
+        />
 
-      <Text style={styles.label}>Custo por jogador (R$)</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Gratuita"
-        value={costPerPlayer}
-        onChangeText={setCostPerPlayer}
-        keyboardType="decimal-pad"
-        editable={!isLoading}
-      />
+        <Text style={styles.label}>Custo por jogador (R$)</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Gratuita"
+          value={costPerPlayer}
+          onChangeText={setCostPerPlayer}
+          keyboardType="decimal-pad"
+          editable={!isLoading}
+        />
 
-      {showPix && (
-        <>
-          <Text style={styles.label}>Chave Pix</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="CPF, telefone, email ou chave aleatória"
-            value={pixKey}
-            onChangeText={setPixKey}
-            autoCapitalize="none"
-            editable={!isLoading}
-          />
-        </>
-      )}
+        {showPix && (
+          <>
+            <Text style={styles.label}>Chave Pix</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="CPF, telefone, email ou chave aleatória"
+              value={pixKey}
+              onChangeText={setPixKey}
+              autoCapitalize="none"
+              editable={!isLoading}
+            />
+          </>
+        )}
 
-      <Text style={styles.label}>Grupo WhatsApp (opcional)</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="https://chat.whatsapp.com/..."
-        value={whatsappUrl}
-        onChangeText={setWhatsappUrl}
-        keyboardType="url"
-        autoCapitalize="none"
-        editable={!isLoading}
-      />
+        <Text style={styles.label}>Grupo WhatsApp (opcional)</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="https://chat.whatsapp.com/..."
+          value={whatsappUrl}
+          onChangeText={setWhatsappUrl}
+          keyboardType="url"
+          autoCapitalize="none"
+          editable={!isLoading}
+        />
 
-      <Text style={styles.label}>Horas para cancelar sem furo</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="2"
-        value={cancelDeadlineHours}
-        onChangeText={setCancelDeadlineHours}
-        keyboardType="number-pad"
-        editable={!isLoading}
-      />
+        <Text style={styles.label}>Horas para cancelar sem furo</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="2"
+          value={cancelDeadlineHours}
+          onChangeText={setCancelDeadlineHours}
+          keyboardType="number-pad"
+          editable={!isLoading}
+        />
 
-      <LoadingButton
-        title="Criar Partida"
-        onPress={() => void handleSubmit()}
-        isLoading={isLoading}
-      />
-    </ScrollView>
+        <LoadingButton
+          title="Criar Partida"
+          onPress={() => void handleSubmit()}
+          isLoading={isLoading}
+        />
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

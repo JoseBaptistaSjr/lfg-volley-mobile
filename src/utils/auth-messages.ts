@@ -10,7 +10,8 @@ const AUTH_ERROR_MAP: { match: string; message: string }[] = [
   },
   {
     match: 'email not confirmed',
-    message: 'Seu email ainda não foi confirmado. Verifique sua caixa de entrada.',
+    message:
+      'Seu email ainda não foi confirmado. Verifique sua caixa de entrada.',
   },
   {
     match: 'user already registered',
@@ -27,19 +28,23 @@ const AUTH_ERROR_MAP: { match: string; message: string }[] = [
   {
     // "For security purposes, you can only request this after X seconds."
     match: 'for security purposes',
-    message: 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.',
+    message:
+      'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.',
   },
   {
     match: 'email rate limit exceeded',
-    message: 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
+    message:
+      'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
   },
   {
     match: 'rate limit',
-    message: 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
+    message:
+      'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
   },
   {
     match: 'too many requests',
-    message: 'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
+    message:
+      'Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.',
   },
   {
     match: 'user not found',

@@ -68,6 +68,9 @@ async function registerPushToken() {
     await registerToken(token, deviceId);
   } catch (error) {
     __DEV__ &&
-      console.warn('[PushNotificationRegistrar] Falha ao registrar token', error);
+      console.warn(
+        '[PushNotificationRegistrar] Falha ao registrar token',
+        error,
+      );
   }
 }

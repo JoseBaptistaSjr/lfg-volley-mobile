@@ -1,5 +1,11 @@
 import { Colors } from '../src/constants/colors';
-import { ActivityIndicator, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {
+  ActivityIndicator,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
 import { Stack } from 'expo-router';
 import { useAuthRedirect } from '../src/hooks/useAuthRedirect';
 import PushNotificationRegistrar from '../src/components/providers/PushNotificationRegistrar';
@@ -8,8 +14,14 @@ import NotificationHandler from '../src/components/providers/NotificationHandler
 // Layout raiz da aplicação.
 // Toda a lógica de redirecionamento está em useAuthRedirect.
 export default function RootLayout() {
-  const { isLoading, profileError, fetchProfile, logout, isAuthenticated, isProfileComplete } =
-    useAuthRedirect();
+  const {
+    isLoading,
+    profileError,
+    fetchProfile,
+    logout,
+    isAuthenticated,
+    isProfileComplete,
+  } = useAuthRedirect();
 
   if (isLoading) {
     return (

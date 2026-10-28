@@ -46,8 +46,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   isSettingPassword: false,
   profileError: null,
 
-  setToken: (token) =>
-    set({ token, isAuthenticated: token !== null }),
+  setToken: (token) => set({ token, isAuthenticated: token !== null }),
 
   setUser: (user) =>
     set({ user, isProfileComplete: computeIsProfileComplete(user) }),
@@ -97,7 +96,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const user = await getMe();
       get().setUser(user);
     } catch (error) {
-      set({ profileError: (error as Error).message ?? 'Erro ao carregar perfil' });
+      set({
+        profileError: (error as Error).message ?? 'Erro ao carregar perfil',
+      });
     }
   },
 

@@ -106,56 +106,56 @@ function EditProfileForm({ user }: { user: IUser }) {
       behavior="padding"
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={styles.label}>Nome *</Text>
-      <TextInput
-        style={styles.input}
-        value={name}
-        onChangeText={setName}
-        autoCapitalize="words"
-        editable={!isLoading}
-      />
-
-      <Text style={styles.label}>Cidade</Text>
-      <TextInput
-        style={styles.input}
-        value={city}
-        onChangeText={setCity}
-        placeholder="Ex: São Paulo"
-        autoCapitalize="words"
-        editable={!isLoading}
-      />
-
-      <Text style={styles.label}>Nível</Text>
-      <ChipSelect
-        options={LEVEL_OPTIONS}
-        selected={level ? [level] : []}
-        onToggle={handleLevelChange}
-      />
-
-      <Text style={[styles.label, styles.labelSpacing]}>Posições *</Text>
-      <ChipSelect
-        options={POSITION_OPTIONS}
-        selected={positions}
-        onToggle={handlePositionToggle}
-      />
-
-      <TouchableOpacity
-        style={[styles.saveButton, isLoading && styles.buttonDisabled]}
-        onPress={() => void handleSave()}
-        disabled={isLoading}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
       >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.saveButtonText}>Salvar</Text>
-        )}
-      </TouchableOpacity>
-    </ScrollView>
+        <Text style={styles.label}>Nome *</Text>
+        <TextInput
+          style={styles.input}
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="words"
+          editable={!isLoading}
+        />
+
+        <Text style={styles.label}>Cidade</Text>
+        <TextInput
+          style={styles.input}
+          value={city}
+          onChangeText={setCity}
+          placeholder="Ex: São Paulo"
+          autoCapitalize="words"
+          editable={!isLoading}
+        />
+
+        <Text style={styles.label}>Nível</Text>
+        <ChipSelect
+          options={LEVEL_OPTIONS}
+          selected={level ? [level] : []}
+          onToggle={handleLevelChange}
+        />
+
+        <Text style={[styles.label, styles.labelSpacing]}>Posições *</Text>
+        <ChipSelect
+          options={POSITION_OPTIONS}
+          selected={positions}
+          onToggle={handlePositionToggle}
+        />
+
+        <TouchableOpacity
+          style={[styles.saveButton, isLoading && styles.buttonDisabled]}
+          onPress={() => void handleSave()}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <Text style={styles.saveButtonText}>Salvar</Text>
+          )}
+        </TouchableOpacity>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

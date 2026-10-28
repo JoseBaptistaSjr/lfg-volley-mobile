@@ -12,7 +12,8 @@ let cachedDeviceId: string | null = null;
 // Gera um identificador único. Usa crypto.randomUUID quando disponível;
 // caso contrário, fallback simples baseado em timestamp + random.
 function generateDeviceId(): string {
-  const cryptoRef = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  const cryptoRef = (globalThis as { crypto?: { randomUUID?: () => string } })
+    .crypto;
 
   if (cryptoRef?.randomUUID) {
     return cryptoRef.randomUUID();

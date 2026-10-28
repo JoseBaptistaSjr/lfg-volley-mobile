@@ -40,7 +40,9 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
       <View style={styles.content}>
         {/* Cabeçalho: título + badge de modalidade */}
         <View style={styles.header}>
-          <Text style={styles.title} numberOfLines={1}>{title}</Text>
+          <Text style={styles.title} numberOfLines={1}>
+            {title}
+          </Text>
           <View style={styles.modalityBadge}>
             <Text style={styles.modalityText}>{modality}</Text>
           </View>
@@ -48,12 +50,14 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
 
         {/* Badge de status (apenas quando não OPEN) */}
         {showStatusBadge && (
-          <View style={[
-            styles.statusBadge,
-            match.status === MatchStatus.CONFIRMED && styles.statusConfirmed,
-            match.status === MatchStatus.CANCELLED && styles.statusCancelled,
-            match.status === MatchStatus.CLOSED && styles.statusClosed,
-          ]}>
+          <View
+            style={[
+              styles.statusBadge,
+              match.status === MatchStatus.CONFIRMED && styles.statusConfirmed,
+              match.status === MatchStatus.CANCELLED && styles.statusCancelled,
+              match.status === MatchStatus.CLOSED && styles.statusClosed,
+            ]}
+          >
             <Text style={styles.statusText}>
               {MATCH_STATUS_LABELS[match.status] ?? match.status}
             </Text>

@@ -23,8 +23,15 @@ const RADIUS_OPTIONS = [5, 10, 15, 25, 50].map((km) => ({
 
 // Tela de gerenciamento de alertas "Me Avise".
 export default function AlertsScreen() {
-  const { alerts, isLoading, error, fetchAlerts, createAlert, updateAlert, deleteAlert } =
-    useAlertStore();
+  const {
+    alerts,
+    isLoading,
+    error,
+    fetchAlerts,
+    createAlert,
+    updateAlert,
+    deleteAlert,
+  } = useAlertStore();
 
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedRadius, setSelectedRadius] = useState('10');
@@ -39,7 +46,10 @@ export default function AlertsScreen() {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
-        RNAlert.alert('Permissão negada', 'Habilite a localização para criar alertas.');
+        RNAlert.alert(
+          'Permissão negada',
+          'Habilite a localização para criar alertas.',
+        );
         return;
       }
 
@@ -75,7 +85,9 @@ export default function AlertsScreen() {
   if (error && alerts.length === 0) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorTitle}>Não foi possível carregar seus alertas</Text>
+        <Text style={styles.errorTitle}>
+          Não foi possível carregar seus alertas
+        </Text>
         <Text style={styles.errorMessage}>{error}</Text>
         <TouchableOpacity
           style={styles.retryButton}
@@ -101,7 +113,11 @@ export default function AlertsScreen() {
           disabled={atLimit}
         >
           <Text style={styles.createButtonText}>
-            {atLimit ? 'Limite atingido' : showCreateForm ? 'Cancelar' : '+ Criar Alerta'}
+            {atLimit
+              ? 'Limite atingido'
+              : showCreateForm
+                ? 'Cancelar'
+                : '+ Criar Alerta'}
           </Text>
         </TouchableOpacity>
       </View>

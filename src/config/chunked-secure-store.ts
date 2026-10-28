@@ -21,7 +21,11 @@ async function readCount(key: string): Promise<number> {
   return raw ? parseInt(raw, 10) : 0;
 }
 
-async function removeChunks(key: string, from: number, to: number): Promise<void> {
+async function removeChunks(
+  key: string,
+  from: number,
+  to: number,
+): Promise<void> {
   for (let i = from; i < to; i++) {
     await SecureStore.deleteItemAsync(chunkKey(key, i));
   }

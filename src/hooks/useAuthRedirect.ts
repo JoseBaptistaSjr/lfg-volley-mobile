@@ -36,44 +36,44 @@ export function useAuthRedirect() {
   // closure stale — isSettingPassword lido do hook seria o valor no momento
   // do mount, não o valor atual.
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        // Ler estado atual em tempo real — evita closure stale
-        const store = useAuthStore.getState();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Ler estado atual em tempo real — evita closure stale
+      const store = useAuthStore.getState();
 
-        // SIGNED_OUT ou sessão nula: evento terminal — resetar tudo
-        if (event === 'SIGNED_OUT' || !session) {
-          store.setSettingPassword(false);
-          store.clearAuth();
-          return;
-        }
+      // SIGNED_OUT ou sessão nula: evento terminal — resetar tudo
+      if (event === 'SIGNED_OUT' || !session) {
+        store.setSettingPassword(false);
+        store.clearAuth();
+        return;
+      }
 
-        // Durante criação de senha: apenas manter token, sem fetchProfile
-        // nem redirect (useEffect de redirect retorna cedo para isSettingPassword)
-        if (store.isSettingPassword) {
-          store.setToken(session.access_token);
-          return;
-        }
+      // Durante criação de senha: apenas manter token, sem fetchProfile
+      // nem redirect (useEffect de redirect retorna cedo para isSettingPassword)
+      if (store.isSettingPassword) {
+        store.setToken(session.access_token);
+        return;
+      }
 
-        // Login com senha: carregar perfil e permitir redirect automático
-        if (event === 'SIGNED_IN') {
-          store.setToken(session.access_token);
-          store.setLoading(true);
-          await store.fetchProfile();
-          store.setLoading(false);
-          return;
-        }
+      // Login com senha: carregar perfil e permitir redirect automático
+      if (event === 'SIGNED_IN') {
+        store.setToken(session.access_token);
+        store.setLoading(true);
+        await store.fetchProfile();
+        store.setLoading(false);
+        return;
+      }
 
-        // Token renovado automaticamente pelo SDK: apenas atualizar
-        if (event === 'TOKEN_REFRESHED') {
-          store.setToken(session.access_token);
-          return;
-        }
+      // Token renovado automaticamente pelo SDK: apenas atualizar
+      if (event === 'TOKEN_REFRESHED') {
+        store.setToken(session.access_token);
+        return;
+      }
 
-        // INITIAL_SESSION e outros eventos: ignorar silenciosamente
-        // (initializeAuth já tratou o boot)
-      },
-    );
+      // INITIAL_SESSION e outros eventos: ignorar silenciosamente
+      // (initializeAuth já tratou o boot)
+    });
 
     return () => subscription.unsubscribe();
   }, []);

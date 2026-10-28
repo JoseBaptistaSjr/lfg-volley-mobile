@@ -60,19 +60,17 @@ export default function CreatePasswordScreen() {
       const message = (error as Error).message ?? '';
       // O auth.service.ts traduz "auth session missing" para "Sessão expirada..."
       // Detectar pela mensagem PT-BR para mostrar o botão de navegação para o login.
-      const isSessionExpired = message.toLowerCase().includes('sessão expirada');
+      const isSessionExpired = message
+        .toLowerCase()
+        .includes('sessão expirada');
 
       if (isSessionExpired) {
-        Alert.alert(
-          'Sessão expirada',
-          message,
-          [
-            {
-              text: 'Voltar para login',
-              onPress: () => router.replace('/(auth)/login'),
-            },
-          ],
-        );
+        Alert.alert('Sessão expirada', message, [
+          {
+            text: 'Voltar para login',
+            onPress: () => router.replace('/(auth)/login'),
+          },
+        ]);
       } else {
         Alert.alert(
           'Erro ao criar senha',
@@ -86,62 +84,61 @@ export default function CreatePasswordScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior="padding"
-      >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-      <Text style={styles.title}>Crie sua senha</Text>
-      <Text style={styles.subtitle}>
-        Sua senha deve ter pelo menos {MIN_PASSWORD_LENGTH} caracteres
-      </Text>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.title}>Crie sua senha</Text>
+          <Text style={styles.subtitle}>
+            Sua senha deve ter pelo menos {MIN_PASSWORD_LENGTH} caracteres
+          </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Senha"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        autoCapitalize="none"
-        editable={!isLoading}
-      />
+          <TextInput
+            style={styles.input}
+            placeholder="Senha"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoCapitalize="none"
+            editable={!isLoading}
+          />
 
-      <TextInput
-        style={[
-          styles.input,
-          confirmPassword.length > 0 && !passwordsMatch && styles.inputError,
-        ]}
-        placeholder="Confirmar senha"
-        value={confirmPassword}
-        onChangeText={setConfirmPassword}
-        secureTextEntry
-        autoCapitalize="none"
-        editable={!isLoading}
-      />
+          <TextInput
+            style={[
+              styles.input,
+              confirmPassword.length > 0 &&
+                !passwordsMatch &&
+                styles.inputError,
+            ]}
+            placeholder="Confirmar senha"
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            secureTextEntry
+            autoCapitalize="none"
+            editable={!isLoading}
+          />
 
-      {confirmPassword.length > 0 && !passwordsMatch && (
-        <Text style={styles.validationError}>As senhas não coincidem</Text>
-      )}
+          {confirmPassword.length > 0 && !passwordsMatch && (
+            <Text style={styles.validationError}>As senhas não coincidem</Text>
+          )}
 
-      <TouchableOpacity
-        style={[
-          styles.button,
-          (!isFormValid || isLoading) && styles.buttonDisabled,
-        ]}
-        onPress={handleCreatePassword}
-        disabled={!isFormValid || isLoading}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.buttonText}>Criar senha</Text>
-        )}
-      </TouchableOpacity>
-      </ScrollView>
+          <TouchableOpacity
+            style={[
+              styles.button,
+              (!isFormValid || isLoading) && styles.buttonDisabled,
+            ]}
+            onPress={handleCreatePassword}
+            disabled={!isFormValid || isLoading}
+          >
+            {isLoading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Criar senha</Text>
+            )}
+          </TouchableOpacity>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
