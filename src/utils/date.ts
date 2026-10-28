@@ -12,17 +12,27 @@ const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
   hour12: false,
 });
 
-// Formata data ISO para exibição amigável.
-// Ex: "2025-12-20T10:00:00Z" → "Qui, 20 Dez · 10:00"
+// Remove o ponto das abreviações ("sáb." → "sáb") e capitaliza ("Sáb")
+const tidy = (value: string) =>
+  value.replace(/\.$/, '').replace(/^./, (c) => c.toUpperCase());
+
+// Formata data ISO para exibição amigável no fuso do aparelho.
+// Ex: "2025-12-20T13:00:00Z" (em São Paulo) → "Sáb, 20 Dez · 10:00"
+// Montado via formatToParts: o texto bruto do Intl ("sáb., 20 de dez.")
+// varia entre engines (Hermes/V8) e não é estável para manipular com regex.
 export function formatMatchDate(isoString: string): string {
   const date = new Date(isoString);
-  const datePart = dateFormatter.format(date);
-  const timePart = timeFormatter.format(date);
+  const time = timeFormatter.format(date);
 
-  // Capitalizar primeira letra e remover ponto do dia da semana abreviado
-  const formattedDate = datePart
-    .replace(/^\w/, (c) => c.toUpperCase())
-    .replace(/\.$/, '');
+  // Fallback defensivo para engines sem formatToParts
+  if (typeof dateFormatter.formatToParts !== 'function') {
+    return `${tidy(dateFormatter.format(date))} · ${time}`;
+  }
 
-  return `${formattedDate} · ${timePart}`;
+  const parts = dateFormatter.formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? '';
+
+  const datePart = `${tidy(get('weekday'))}, ${get('day')} ${tidy(get('month'))}`;
+  return `${datePart} · ${time}`;
 }
