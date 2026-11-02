@@ -84,21 +84,33 @@ Expo SDK 54 · React Native 0.81 (New Architecture) · TypeScript · Expo Router
 
 ## Getting started
 
-**Requirements:** Node 20, the [backend](https://github.com/JoseBaptistaSjr/lfg-volley-backend) running locally or deployed, and a Supabase project.
+The app runs locally with no accounts. All you need is Node 20, the [backend](https://github.com/JoseBaptistaSjr/lfg-volley-backend), and Expo Go or an emulator.
 
 ```bash
+# 1. In the backend repo: API + database + demo data
+docker compose up --build
+
+# 2. In this repo
 npm install
-cp .env.example .env     # API URL + Supabase URL and anon key
-npx expo start           # open with Expo Go or an emulator
+cp .env.example .env     # demo mode is on by default
+npx expo start
 ```
 
-| Variable                        | Description                                                                                               |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_API_URL`           | Backend base URL, e.g. `http://192.168.0.10:3000/api/v1` (use your machine's LAN IP on a physical device) |
-| `EXPO_PUBLIC_SUPABASE_URL`      | Supabase project URL                                                                                      |
-| `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key                                                                                         |
+The login screen lists the demo players: pick one and you're in. Open the app as different players to see both sides, such as organizer and participant.
 
-Expo Go covers everything except remote push notifications, which were removed from Expo Go in SDK 53 and need an EAS build.
+Set `EXPO_PUBLIC_API_URL` in `.env` according to where the app runs:
+
+| Running on                | `EXPO_PUBLIC_API_URL`                        |
+| ------------------------- | -------------------------------------------- |
+| iOS simulator             | `http://localhost:3000/api/v1` (default)     |
+| Android emulator          | `http://10.0.2.2:3000/api/v1`                |
+| Physical device (Expo Go) | `http://<your machine's LAN IP>:3000/api/v1` |
+
+Demo mode pins your location to São Paulo, where the seeded matches are. Push notifications need an EAS build, because remote push was removed from Expo Go in SDK 53.
+
+### With real authentication
+
+Set `EXPO_PUBLIC_DEMO_MODE=false`, fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`, and run the API without `AUTH_MODE=demo`.
 
 ## Quality
 
@@ -106,7 +118,7 @@ Expo Go covers everything except remote push notifications, which were removed f
 npm run lint           # ESLint (eslint-config-expo)
 npm run format:check   # Prettier
 npm run typecheck      # tsc --noEmit
-npm test               # 60 tests: business rules, stores, secure storage, components
+npm test               # 65 tests: business rules, stores, secure storage, components
 npm run doctor         # dependencies aligned with the Expo SDK
 ```
 
