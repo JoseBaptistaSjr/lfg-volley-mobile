@@ -1,4 +1,5 @@
 import { supabase } from '../config/supabase';
+import { clearDemoToken, IS_DEMO_MODE } from '../config/demo';
 import { Session } from '@supabase/supabase-js';
 import { translateAuthError } from '../utils/auth-messages';
 
@@ -70,6 +71,8 @@ export async function resetPassword(email: string): Promise<void> {
 
 // Encerra a sessão atual e limpa o SecureStore.
 export async function logout(): Promise<void> {
+  if (IS_DEMO_MODE) return clearDemoToken();
+
   const { error } = await supabase.auth.signOut();
 
   if (error) throw new Error(translateAuthError(error.message));

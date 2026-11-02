@@ -1,3 +1,4 @@
+import { DEMO_COORDS, IS_DEMO_MODE } from '../../src/config/demo';
 import { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -44,22 +45,27 @@ export default function AlertsScreen() {
   const handleCreate = useCallback(async () => {
     setIsCreating(true);
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        RNAlert.alert(
-          'Permissão negada',
-          'Habilite a localização para criar alertas.',
-        );
-        return;
+      let coords = DEMO_COORDS;
+
+      if (!IS_DEMO_MODE) {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          RNAlert.alert(
+            'Permissão negada',
+            'Habilite a localização para criar alertas.',
+          );
+          return;
+        }
+
+        const pos = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        coords = pos.coords;
       }
 
-      const pos = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-
       await createAlert({
-        latitude: pos.coords.latitude,
-        longitude: pos.coords.longitude,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
         radius_km: parseInt(selectedRadius, 10),
       });
 

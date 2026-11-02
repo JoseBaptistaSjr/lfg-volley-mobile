@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import * as Location from 'expo-location';
+import { DEMO_COORDS, IS_DEMO_MODE } from '../config/demo';
 
 export interface Coords {
   latitude: number;
@@ -19,6 +20,12 @@ export function useCurrentLocation() {
   const coordsRef = useRef<Coords | null>(null);
 
   const request = useCallback(async (): Promise<Coords | null> => {
+    if (IS_DEMO_MODE) {
+      coordsRef.current = DEMO_COORDS;
+      setStatus('granted');
+      return DEMO_COORDS;
+    }
+
     setStatus('loading');
     try {
       let permission = await Location.getForegroundPermissionsAsync();

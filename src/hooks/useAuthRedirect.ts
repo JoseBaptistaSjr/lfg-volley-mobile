@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useRouter, useSegments } from 'expo-router';
 import { useAuthStore } from '../stores/auth.store';
 import { supabase } from '../config/supabase';
+import { IS_DEMO_MODE } from '../config/demo';
 
 // Hook que centraliza a lógica de redirecionamento baseada em estado de auth.
 // Usado exclusivamente pelo _layout.tsx raiz.
@@ -36,6 +37,9 @@ export function useAuthRedirect() {
   // closure stale — isSettingPassword lido do hook seria o valor no momento
   // do mount, não o valor atual.
   useEffect(() => {
+    // Sem sessão Supabase no modo demo: o evento inicial (sessão nula) deslogaria o usuário
+    if (IS_DEMO_MODE) return;
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(async (event, session) => {

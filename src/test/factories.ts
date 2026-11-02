@@ -1,9 +1,12 @@
 import { IMatch, IMatchPlayer } from '../types/match.types';
+import { IUser } from '../types/user.types';
 import {
   MatchPlayerStatus,
   MatchStatus,
   Modality,
   PaymentStatus,
+  PlayerLevel,
+  PlayerPosition,
 } from '../constants/enums';
 
 // Fábricas de dados para testes — valores realistas com overrides pontuais.
@@ -44,6 +47,21 @@ export function makePlayer(
     payment_status: PaymentStatus.PENDING,
     position: null,
     created_at: '2026-12-02T10:00:00Z',
+    ...overrides,
+  };
+}
+
+export function makeUser(overrides: Partial<IUser> = {}): IUser {
+  return {
+    id: 'user-1',
+    email: 'bruno@falta1.dev',
+    name: 'Bruno',
+    avatar_url: null,
+    city: 'São Paulo',
+    self_level: PlayerLevel.INTERMEDIATE,
+    positions: [PlayerPosition.SETTER],
+    no_show_count: 0,
+    created_at: '2026-12-01T10:00:00Z',
     ...overrides,
   };
 }

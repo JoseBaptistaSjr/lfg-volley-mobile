@@ -1,8 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 import { ChunkedSecureStore } from './chunked-secure-store';
+import { IS_DEMO_MODE } from './demo';
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// No modo demo o client existe, mas não é usado: valores só para construí-lo.
+const supabaseUrl = IS_DEMO_MODE
+  ? 'http://localhost:54321'
+  : process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = IS_DEMO_MODE
+  ? 'demo'
+  : process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(

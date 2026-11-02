@@ -5,6 +5,7 @@ import { getMe } from '../services/user.service';
 import { deactivateToken } from '../services/notification.service';
 import { peekDeviceId } from '../utils/device-id';
 import { supabase } from '../config/supabase';
+import { getDemoToken, IS_DEMO_MODE, setDemoToken } from '../config/demo';
 
 function computeIsProfileComplete(user: IUser | null): boolean {
   if (!user) return false;
@@ -35,6 +36,8 @@ interface AuthState {
   logout: () => Promise<void>;
   fetchProfile: () => Promise<void>;
   initializeAuth: () => Promise<void>;
+  // Modo demo: entra como um jogador do seed (o id é o token)
+  demoLogin: (userId: string) => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -106,17 +109,31 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isLoading: true });
 
     try {
-      const { data } = await supabase.auth.getSession();
-      const session = data.session;
+      let token: string | null;
+      if (IS_DEMO_MODE) {
+        token = await getDemoToken();
+      } else {
+        const { data } = await supabase.auth.getSession();
+        token = data.session?.access_token ?? null;
+      }
 
-      set({
-        token: session?.access_token ?? null,
-        isAuthenticated: !!session,
-      });
+      set({ token, isAuthenticated: !!token });
 
-      if (session) {
+      if (token) {
         await get().fetchProfile();
       }
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  demoLogin: async (userId) => {
+    set({ isLoading: true });
+
+    try {
+      await setDemoToken(userId);
+      set({ token: userId, isAuthenticated: true });
+      await get().fetchProfile();
     } finally {
       set({ isLoading: false });
     }

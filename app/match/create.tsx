@@ -12,6 +12,7 @@ import { useHeaderHeight } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import { Colors } from '../../src/constants/colors';
+import { DEMO_COORDS, IS_DEMO_MODE } from '../../src/config/demo';
 import { LoadingButton } from '../../src/components/ui/LoadingButton';
 import { FormField } from '../../src/components/ui/FormField';
 import * as matchService from '../../src/services/match.service';
@@ -59,6 +60,15 @@ export default function CreateMatchScreen() {
       setForm((prev) => ({ ...prev, [key]: value }));
 
   const obtainLocation = useCallback(async () => {
+    if (IS_DEMO_MODE) {
+      setForm((prev) => ({
+        ...prev,
+        latitude: String(DEMO_COORDS.latitude),
+        longitude: String(DEMO_COORDS.longitude),
+      }));
+      return;
+    }
+
     setIsLoadingLocation(true);
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();

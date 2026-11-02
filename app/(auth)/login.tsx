@@ -13,8 +13,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { signIn } from '../../src/services/auth.service';
+import { IS_DEMO_MODE } from '../../src/config/demo';
+import { DemoLogin } from '../../src/components/auth/DemoLogin';
 
 export default function LoginScreen() {
+  return IS_DEMO_MODE ? <DemoLogin /> : <PasswordLogin />;
+}
+
+function PasswordLogin() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
