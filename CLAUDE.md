@@ -155,7 +155,7 @@ export enum PlayerPosition {
 - Não usar persist middleware na v1 (token de auth é gerenciado pelo Supabase SDK).
 - Actions dentro da store, não em arquivos separados.
 - **Um indicador de carregamento por contexto**, nunca um `isLoading` genérico. Na `match.store`: `isLoadingList`, `isRefreshingList`, `isLoadingMore`, `isLoadingDetail`, `isRefreshingDetail`, `isMutating`. Uma ação não pode acionar o spinner de outra tela.
-- **Descartar respostas atrasadas**: toda busca que pode ser disparada de novo antes de terminar (troca de filtro, troca de partida no detalhe) confere se ainda é a requisição mais recente antes de gravar no estado — ver `activeDetailId` na `match.store`.
+- **Descartar respostas atrasadas**: toda busca que pode ser disparada de novo antes de terminar (troca de filtro, troca de partida no detalhe) confere se ainda é a requisição mais recente antes de gravar no estado — ver `listRequestId` e `activeDetailId` na `match.store`.
 - Regras de negócio (quem pode entrar, sair, avaliar; validação de formulário; `parseMoney`) ficam em `src/utils` como funções puras. Telas e stores chamam essas funções, não reimplementam a regra.
 
 ## Convenções de Services (Axios)
