@@ -45,8 +45,7 @@ export const useRatingStore = create<RatingState>((set, get) => ({
 
   // Getter: verifica se o usuário autenticado já avaliou o jogador ratedId
   // nesta sessão (ratings carregados pelo fetchRatings).
-  hasRated: (ratedId) =>
-    get().ratings.some((r) => r.rated.id === ratedId),
+  hasRated: (ratedId) => get().ratings.some((r) => r.rated.id === ratedId),
 
   clearRatings: () => set({ ratings: [] }),
 }));

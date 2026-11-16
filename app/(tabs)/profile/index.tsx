@@ -19,9 +19,7 @@ import { LEVEL_LABELS, POSITION_LABELS } from '../../../src/constants/labels';
 // Ex: ['setter', 'libero'] → 'Levantador, Líbero'
 function formatPositions(positions: string[] | null): string {
   if (!positions || positions.length === 0) return '—';
-  return positions
-    .map((p) => POSITION_LABELS[p] ?? p)
-    .join(', ');
+  return positions.map((p) => POSITION_LABELS[p] ?? p).join(', ');
 }
 
 // Formata nível para exibição em PT-BR.
@@ -61,77 +59,77 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.name}>{user?.name ?? '—'}</Text>
-      <Text style={styles.email}>{user?.email ?? '—'}</Text>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.name}>{user?.name ?? '—'}</Text>
+        <Text style={styles.email}>{user?.email ?? '—'}</Text>
 
-      <View style={styles.section}>
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>Cidade</Text>
-          <Text style={styles.rowValue}>{user?.city ?? '—'}</Text>
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>Nível</Text>
-          <Text style={styles.rowValue}>
-            {formatLevel(user?.self_level ?? null)}
-          </Text>
-        </View>
-
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>Posições</Text>
-          <Text style={styles.rowValue}>
-            {formatPositions(user?.positions ?? null)}
-          </Text>
-        </View>
-      </View>
-
-      <TouchableOpacity
-        style={styles.editButton}
-        onPress={() => router.push('/profile/edit')}
-      >
-        <Text style={styles.editButtonText}>Editar perfil</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.alertsButton}
-        onPress={() => router.push('/alerts')}
-      >
-        <Text style={styles.alertsButtonText}>🔔 Meus Alertas</Text>
-      </TouchableOpacity>
-
-      {stats !== null && (
-        <View style={styles.statsSection}>
-          <Text style={styles.statsTitle}>Estatísticas</Text>
-
-          <View style={styles.statsRow}>
-            <Text style={styles.statsLabel}>Partidas jogadas</Text>
-            <Text style={styles.statsValue}>{stats.total_matches}</Text>
+        <View style={styles.section}>
+          <View style={styles.row}>
+            <Text style={styles.rowLabel}>Cidade</Text>
+            <Text style={styles.rowValue}>{user?.city ?? '—'}</Text>
           </View>
 
-          <View style={styles.statsRow}>
-            <Text style={styles.statsLabel}>Avaliações positivas</Text>
-            <Text style={styles.statsValue}>
-              {stats.total_ratings_received === 0
-                ? '—'
-                : `${Math.round(
-                    ((stats.skill_votes.balanced + stats.skill_votes.above) /
-                      stats.total_ratings_received) *
-                      100,
-                  )}%`}
+          <View style={styles.row}>
+            <Text style={styles.rowLabel}>Nível</Text>
+            <Text style={styles.rowValue}>
+              {formatLevel(user?.self_level ?? null)}
             </Text>
           </View>
 
-          {stats.has_cancellation_badge && (
-            <Text style={styles.cancelBadge}>⚠️ Costuma cancelar</Text>
-          )}
+          <View style={styles.row}>
+            <Text style={styles.rowLabel}>Posições</Text>
+            <Text style={styles.rowValue}>
+              {formatPositions(user?.positions ?? null)}
+            </Text>
+          </View>
         </View>
-      )}
 
-      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-        <Text style={styles.logoutButtonText}>Sair</Text>
-      </TouchableOpacity>
-    </ScrollView>
+        <TouchableOpacity
+          style={styles.editButton}
+          onPress={() => router.push('/profile/edit')}
+        >
+          <Text style={styles.editButtonText}>Editar perfil</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.alertsButton}
+          onPress={() => router.push('/alerts')}
+        >
+          <Text style={styles.alertsButtonText}>🔔 Meus Alertas</Text>
+        </TouchableOpacity>
+
+        {stats !== null && (
+          <View style={styles.statsSection}>
+            <Text style={styles.statsTitle}>Estatísticas</Text>
+
+            <View style={styles.statsRow}>
+              <Text style={styles.statsLabel}>Partidas jogadas</Text>
+              <Text style={styles.statsValue}>{stats.total_matches}</Text>
+            </View>
+
+            <View style={styles.statsRow}>
+              <Text style={styles.statsLabel}>Avaliações positivas</Text>
+              <Text style={styles.statsValue}>
+                {stats.total_ratings_received === 0
+                  ? '—'
+                  : `${Math.round(
+                      ((stats.skill_votes.balanced + stats.skill_votes.above) /
+                        stats.total_ratings_received) *
+                        100,
+                    )}%`}
+              </Text>
+            </View>
+
+            {stats.has_cancellation_badge && (
+              <Text style={styles.cancelBadge}>⚠️ Costuma cancelar</Text>
+            )}
+          </View>
+        )}
+
+        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+          <Text style={styles.logoutButtonText}>Sair</Text>
+        </TouchableOpacity>
+      </ScrollView>
     </SafeAreaView>
   );
 }

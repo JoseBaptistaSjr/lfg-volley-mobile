@@ -1,7 +1,6 @@
 import { Colors } from '../../src/constants/colors';
 import { useState, useEffect, useRef } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,
@@ -13,7 +12,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { verifyOtp, sendVerificationOtp } from '../../src/services/auth.service';
+import {
+  verifyOtp,
+  sendVerificationOtp,
+} from '../../src/services/auth.service';
 import { useAuthStore } from '../../src/stores/auth.store';
 
 const RESEND_COOLDOWN_SECONDS = 60;
@@ -98,7 +100,10 @@ export default function VerifyScreen() {
 
   const handleResend = async () => {
     if (!email) {
-      Alert.alert('Erro', 'Email não encontrado. Volte e informe o email novamente.');
+      Alert.alert(
+        'Erro',
+        'Email não encontrado. Volte e informe o email novamente.',
+      );
       return;
     }
 
@@ -107,11 +112,15 @@ export default function VerifyScreen() {
     try {
       await sendVerificationOtp(email);
       startCooldown();
-      Alert.alert('Código reenviado', 'Enviamos um novo código para o seu email.');
+      Alert.alert(
+        'Código reenviado',
+        'Enviamos um novo código para o seu email.',
+      );
     } catch (error) {
       Alert.alert(
         'Erro ao reenviar',
-        (error as Error).message ?? 'Não foi possível reenviar o código. Tente novamente.',
+        (error as Error).message ??
+          'Não foi possível reenviar o código. Tente novamente.',
       );
     } finally {
       setIsResending(false);
@@ -127,66 +136,74 @@ export default function VerifyScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior="padding"
-      >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-      <Text style={styles.title}>Verifique seu email</Text>
-      <Text style={styles.subtitle}>
-        Enviamos um código de 8 dígitos para{'\n'}
-        <Text style={styles.email}>{email}</Text>
-      </Text>
-
-      <TextInput
-        style={styles.input}
-        placeholder="00000000"
-        value={code}
-        onChangeText={setCode}
-        keyboardType="number-pad"
-        maxLength={8}
-        editable={!isLoading}
-      />
-
-      <TouchableOpacity
-        style={[styles.button, (isLoading || !code.trim()) && styles.buttonDisabled]}
-        onPress={handleVerify}
-        disabled={isLoading || !code.trim()}
-      >
-        {isLoading ? (
-          <ActivityIndicator color={Colors.white} />
-        ) : (
-          <Text style={styles.buttonText}>Confirmar código</Text>
-        )}
-      </TouchableOpacity>
-
-      {/* Reenviar código com cooldown */}
-      <TouchableOpacity
-        style={[styles.resendButton, resendDisabled && styles.resendButtonDisabled]}
-        onPress={() => void handleResend()}
-        disabled={resendDisabled}
-      >
-        {isResending ? (
-          <ActivityIndicator size="small" color={Colors.primary} />
-        ) : (
-          <Text style={[styles.resendText, resendDisabled && styles.resendTextDisabled]}>
-            {resendLabel}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.title}>Verifique seu email</Text>
+          <Text style={styles.subtitle}>
+            Enviamos um código de 8 dígitos para{'\n'}
+            <Text style={styles.email}>{email}</Text>
           </Text>
-        )}
-      </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => router.back()}
-        disabled={isLoading}
-      >
-        <Text style={styles.backButtonText}>Voltar para login</Text>
-      </TouchableOpacity>
-      </ScrollView>
+          <TextInput
+            style={styles.input}
+            placeholder="00000000"
+            value={code}
+            onChangeText={setCode}
+            keyboardType="number-pad"
+            maxLength={8}
+            editable={!isLoading}
+          />
+
+          <TouchableOpacity
+            style={[
+              styles.button,
+              (isLoading || !code.trim()) && styles.buttonDisabled,
+            ]}
+            onPress={handleVerify}
+            disabled={isLoading || !code.trim()}
+          >
+            {isLoading ? (
+              <ActivityIndicator color={Colors.white} />
+            ) : (
+              <Text style={styles.buttonText}>Confirmar código</Text>
+            )}
+          </TouchableOpacity>
+
+          {/* Reenviar código com cooldown */}
+          <TouchableOpacity
+            style={[
+              styles.resendButton,
+              resendDisabled && styles.resendButtonDisabled,
+            ]}
+            onPress={() => void handleResend()}
+            disabled={resendDisabled}
+          >
+            {isResending ? (
+              <ActivityIndicator size="small" color={Colors.primary} />
+            ) : (
+              <Text
+                style={[
+                  styles.resendText,
+                  resendDisabled && styles.resendTextDisabled,
+                ]}
+              >
+                {resendLabel}
+              </Text>
+            )}
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => router.back()}
+            disabled={isLoading}
+          >
+            <Text style={styles.backButtonText}>Voltar para login</Text>
+          </TouchableOpacity>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -17,13 +17,13 @@ interface PlayerVote {
   conduct?: ConductVote;
 }
 
-const SKILL_OPTIONS: Array<{ label: string; value: SkillVote }> = [
+const SKILL_OPTIONS: { label: string; value: SkillVote }[] = [
   { label: 'Abaixo', value: SkillVote.BELOW },
   { label: 'Equilibrado', value: SkillVote.BALANCED },
   { label: 'Acima', value: SkillVote.ABOVE },
 ];
 
-const CONDUCT_OPTIONS: Array<{ label: string; value: ConductVote }> = [
+const CONDUCT_OPTIONS: { label: string; value: ConductVote }[] = [
   { label: '👍', value: ConductVote.UP },
   { label: '👎', value: ConductVote.DOWN },
 ];
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   },
   playerSection: {
     borderTopWidth: 1,
-    borderTopColor: '#f0f0f0',
+    borderTopColor: Colors.borderLight,
     paddingTop: 14,
     marginTop: 6,
   },
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   submitButton: {
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 4,

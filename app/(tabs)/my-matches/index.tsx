@@ -13,7 +13,8 @@ type TabKey = 'organized' | 'participating';
 export default function MyMatchesScreen() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabKey>('organized');
-  const { organized, participating, isLoading, error, fetchAll } = useMyMatchesStore();
+  const { organized, participating, isLoading, error, fetchAll } =
+    useMyMatchesStore();
 
   useFocusEffect(
     useCallback(() => {
@@ -34,10 +35,7 @@ export default function MyMatchesScreen() {
           onPress={() => setActiveTab(tab)}
         >
           <Text
-            style={[
-              styles.tabText,
-              activeTab === tab && styles.tabTextActive,
-            ]}
+            style={[styles.tabText, activeTab === tab && styles.tabTextActive]}
           >
             {tab === 'organized' ? 'Organizadas' : 'Participando'}
           </Text>
@@ -53,7 +51,9 @@ export default function MyMatchesScreen() {
 
       {error && !isLoading ? (
         <View style={styles.centered}>
-          <Text style={styles.errorTitle}>Não foi possível carregar suas partidas</Text>
+          <Text style={styles.errorTitle}>
+            Não foi possível carregar suas partidas
+          </Text>
           <Text style={styles.errorMessage}>{error}</Text>
           <TouchableOpacity
             style={styles.retryButton}

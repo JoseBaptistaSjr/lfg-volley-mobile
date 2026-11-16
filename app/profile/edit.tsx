@@ -1,6 +1,6 @@
+import { Colors } from '../../src/constants/colors';
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,
@@ -14,6 +14,7 @@ import {
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../src/stores/auth.store';
+import { IUser } from '../../src/types/user.types';
 import { extractApiError } from '../../src/utils/error';
 import { updateProfile } from '../../src/services/user.service';
 import { ChipSelect } from '../../src/components/ui/ChipSelect';
@@ -32,14 +33,19 @@ const POSITION_OPTIONS = Object.entries(POSITION_LABELS).map(
 // Tela de edição de perfil.
 // Pré-preenche com dados do store. Salva via PATCH /users/me.
 export default function EditProfileScreen() {
-  const router = useRouter();
-  const headerHeight = useHeaderHeight();
   const { user } = useAuthStore();
 
-  if (!user) {
-    router.back();
-    return null;
-  }
+  // Sem usuário (sessão encerrada), o useAuthRedirect do layout raiz
+  // redireciona para o login. Guard separado do formulário para que os
+  // hooks do formulário sejam sempre chamados na mesma ordem.
+  if (!user) return null;
+
+  return <EditProfileForm user={user} />;
+}
+
+function EditProfileForm({ user }: { user: IUser }) {
+  const router = useRouter();
+  const headerHeight = useHeaderHeight();
 
   const [name, setName] = useState(user.name);
   const [city, setCity] = useState(user.city ?? '');
@@ -101,56 +107,56 @@ export default function EditProfileScreen() {
       behavior="padding"
       keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={styles.label}>Nome *</Text>
-      <TextInput
-        style={styles.input}
-        value={name}
-        onChangeText={setName}
-        autoCapitalize="words"
-        editable={!isLoading}
-      />
-
-      <Text style={styles.label}>Cidade</Text>
-      <TextInput
-        style={styles.input}
-        value={city}
-        onChangeText={setCity}
-        placeholder="Ex: São Paulo"
-        autoCapitalize="words"
-        editable={!isLoading}
-      />
-
-      <Text style={styles.label}>Nível</Text>
-      <ChipSelect
-        options={LEVEL_OPTIONS}
-        selected={level ? [level] : []}
-        onToggle={handleLevelChange}
-      />
-
-      <Text style={[styles.label, styles.labelSpacing]}>Posições *</Text>
-      <ChipSelect
-        options={POSITION_OPTIONS}
-        selected={positions}
-        onToggle={handlePositionToggle}
-      />
-
-      <TouchableOpacity
-        style={[styles.saveButton, isLoading && styles.buttonDisabled]}
-        onPress={() => void handleSave()}
-        disabled={isLoading}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
       >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.saveButtonText}>Salvar</Text>
-        )}
-      </TouchableOpacity>
-    </ScrollView>
+        <Text style={styles.label}>Nome *</Text>
+        <TextInput
+          style={styles.input}
+          value={name}
+          onChangeText={setName}
+          autoCapitalize="words"
+          editable={!isLoading}
+        />
+
+        <Text style={styles.label}>Cidade</Text>
+        <TextInput
+          style={styles.input}
+          value={city}
+          onChangeText={setCity}
+          placeholder="Ex: São Paulo"
+          autoCapitalize="words"
+          editable={!isLoading}
+        />
+
+        <Text style={styles.label}>Nível</Text>
+        <ChipSelect
+          options={LEVEL_OPTIONS}
+          selected={level ? [level] : []}
+          onToggle={handleLevelChange}
+        />
+
+        <Text style={[styles.label, styles.labelSpacing]}>Posições *</Text>
+        <ChipSelect
+          options={POSITION_OPTIONS}
+          selected={positions}
+          onToggle={handlePositionToggle}
+        />
+
+        <TouchableOpacity
+          style={[styles.saveButton, isLoading && styles.buttonDisabled]}
+          onPress={() => void handleSave()}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <ActivityIndicator color="#fff" />
+          ) : (
+            <Text style={styles.saveButtonText}>Salvar</Text>
+          )}
+        </TouchableOpacity>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
@@ -161,7 +167,7 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.background,
   },
   container: {
     paddingHorizontal: 24,
@@ -171,7 +177,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.textPrimary,
     marginBottom: 8,
     marginTop: 16,
   },
@@ -181,16 +187,16 @@ const styles = StyleSheet.create({
   input: {
     height: 48,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 16,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.white,
   },
   saveButton: {
     marginTop: 32,
     height: 52,
-    backgroundColor: '#1C3461',
+    backgroundColor: Colors.primary,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -199,7 +205,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 17,
     fontWeight: '600',
   },

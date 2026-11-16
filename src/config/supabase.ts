@@ -1,23 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
-import * as SecureStore from 'expo-secure-store';
+import { ChunkedSecureStore } from './chunked-secure-store';
+import { IS_DEMO_MODE } from './demo';
 
-// Adapter que permite ao Supabase SDK persistir a sessão via SecureStore
-// (armazenamento seguro do dispositivo) em vez de localStorage.
-// Proibido usar AsyncStorage diretamente — SecureStore é a alternativa segura.
-const SecureStoreAdapter = {
-  getItem: (key: string): Promise<string | null> => {
-    return SecureStore.getItemAsync(key);
-  },
-  setItem: (key: string, value: string): Promise<void> => {
-    return SecureStore.setItemAsync(key, value);
-  },
-  removeItem: (key: string): Promise<void> => {
-    return SecureStore.deleteItemAsync(key);
-  },
-};
-
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// No modo demo o client existe, mas não é usado: valores só para construí-lo.
+const supabaseUrl = IS_DEMO_MODE
+  ? 'http://localhost:54321'
+  : process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = IS_DEMO_MODE
+  ? 'demo'
+  : process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(
@@ -25,11 +16,12 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
-// Client Supabase com sessão persistida via SecureStore.
+// Client Supabase com sessão persistida via SecureStore (em pedaços —
+// ver chunked-secure-store.ts sobre o limite de 2048 bytes).
 // O SDK gerencia refresh de token automaticamente.
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: SecureStoreAdapter,
+    storage: ChunkedSecureStore,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,

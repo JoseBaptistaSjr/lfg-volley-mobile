@@ -1,4 +1,5 @@
 import { supabase } from '../config/supabase';
+import { clearDemoToken, IS_DEMO_MODE } from '../config/demo';
 import { Session } from '@supabase/supabase-js';
 import { translateAuthError } from '../utils/auth-messages';
 
@@ -29,7 +30,9 @@ export async function verifyOtp(
   });
 
   if (error || !data.session) {
-    throw new Error(translateAuthError(error?.message ?? 'Código inválido ou expirado'));
+    throw new Error(
+      translateAuthError(error?.message ?? 'Código inválido ou expirado'),
+    );
   }
 
   return data.session;
@@ -44,7 +47,9 @@ export async function signIn(email: string, password: string): Promise<void> {
   });
 
   if (error || !data.session) {
-    throw new Error(translateAuthError(error?.message ?? 'Email ou senha inválidos.'));
+    throw new Error(
+      translateAuthError(error?.message ?? 'Email ou senha inválidos.'),
+    );
   }
 }
 
@@ -66,6 +71,8 @@ export async function resetPassword(email: string): Promise<void> {
 
 // Encerra a sessão atual e limpa o SecureStore.
 export async function logout(): Promise<void> {
+  if (IS_DEMO_MODE) return clearDemoToken();
+
   const { error } = await supabase.auth.signOut();
 
   if (error) throw new Error(translateAuthError(error.message));

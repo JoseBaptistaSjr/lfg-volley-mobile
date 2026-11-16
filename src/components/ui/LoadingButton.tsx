@@ -29,11 +29,7 @@ export function LoadingButton({
 
   return (
     <TouchableOpacity
-      style={[
-        styles.base,
-        styles[variant],
-        isDisabled && styles.disabled,
-      ]}
+      style={[styles.base, styles[variant], isDisabled && styles.disabled]}
       onPress={onPress}
       disabled={isDisabled}
       activeOpacity={0.8}

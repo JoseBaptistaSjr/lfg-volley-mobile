@@ -1,7 +1,6 @@
 import { Colors } from '../src/constants/colors';
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   StyleSheet,
@@ -46,9 +45,7 @@ export default function OnboardingScreen() {
 
   const handlePositionToggle = (value: string) => {
     setSelectedPositions((prev) =>
-      prev.includes(value)
-        ? prev.filter((p) => p !== value)
-        : [...prev, value],
+      prev.includes(value) ? prev.filter((p) => p !== value) : [...prev, value],
     );
   };
 
@@ -96,53 +93,50 @@ export default function OnboardingScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior="padding"
-    >
-    <ScrollView
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <Text style={styles.title}>Complete seu perfil</Text>
-      <Text style={styles.subtitle}>
-        Precisamos de algumas informações para encontrar as melhores partidas
-        para você
-      </Text>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <ScrollView
+          contentContainerStyle={styles.container}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={styles.title}>Complete seu perfil</Text>
+          <Text style={styles.subtitle}>
+            Precisamos de algumas informações para encontrar as melhores
+            partidas para você
+          </Text>
 
-      <Text style={styles.label}>Sua cidade</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Ex: São Paulo"
-        value={city}
-        onChangeText={setCity}
-        autoCapitalize="words"
-        editable={!isLoading}
-      />
+          <Text style={styles.label}>Sua cidade</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Ex: São Paulo"
+            value={city}
+            onChangeText={setCity}
+            autoCapitalize="words"
+            editable={!isLoading}
+          />
 
-      <Text style={styles.label}>Seu nível</Text>
-      <ChipSelect
-        options={LEVEL_OPTIONS}
-        selected={selectedLevel}
-        onToggle={handleLevelToggle}
-      />
+          <Text style={styles.label}>Seu nível</Text>
+          <ChipSelect
+            options={LEVEL_OPTIONS}
+            selected={selectedLevel}
+            onToggle={handleLevelToggle}
+          />
 
-      <Text style={[styles.label, styles.labelSpacing]}>
-        Posições que você joga
-      </Text>
-      <ChipSelect
-        options={POSITION_OPTIONS}
-        selected={selectedPositions}
-        onToggle={handlePositionToggle}
-      />
+          <Text style={[styles.label, styles.labelSpacing]}>
+            Posições que você joga
+          </Text>
+          <ChipSelect
+            options={POSITION_OPTIONS}
+            selected={selectedPositions}
+            onToggle={handlePositionToggle}
+          />
 
-      <LoadingButton
-        title="Começar"
-        onPress={() => void handleSubmit()}
-        isLoading={isLoading}
-      />
-    </ScrollView>
-    </KeyboardAvoidingView>
+          <LoadingButton
+            title="Começar"
+            onPress={() => void handleSubmit()}
+            isLoading={isLoading}
+          />
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

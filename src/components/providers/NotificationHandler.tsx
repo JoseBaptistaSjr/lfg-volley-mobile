@@ -20,6 +20,10 @@ if (!isExpoGo) {
   });
 }
 
+// Id da última notificação tocada já tratada. Em escopo de módulo para
+// sobreviver a remontagens do componente (ex.: logout → login).
+let lastHandledId: string | null = null;
+
 // Componente invisível (retorna null) que escuta notificações.
 // É um componente (não hook) para permitir renderização condicional no layout.
 export default function NotificationHandler() {
@@ -37,18 +41,35 @@ export default function NotificationHandler() {
       },
     );
 
-    const tapSub = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
-        const data = response.notification.request.content.data as
-          | Record<string, string>
-          | undefined;
+    // Abre a partida referenciada pela notificação tocada.
+    // Guarda o id da última resposta tratada para não navegar duas vezes
+    // quando o listener e o getLastNotificationResponseAsync entregam a mesma.
+    const openFromResponse = (
+      response: Notifications.NotificationResponse | null,
+    ) => {
+      if (!response) return;
 
-        const matchId = data?.matchId;
-        if (matchId) {
-          router.push(`/match/${matchId}`);
-        }
-      },
+      const responseId = response.notification.request.identifier;
+      if (responseId === lastHandledId) return;
+      lastHandledId = responseId;
+
+      const data = response.notification.request.content.data as
+        Record<string, string> | undefined;
+
+      const matchId = data?.matchId;
+      if (matchId) {
+        router.push(`/match/${matchId}`);
+      }
+    };
+
+    // App aberto pelo toque na notificação (cold start): o evento aconteceu
+    // antes deste componente montar, então o listener abaixo não o recebe.
+    void Notifications.getLastNotificationResponseAsync().then(
+      openFromResponse,
     );
+
+    const tapSub =
+      Notifications.addNotificationResponseReceivedListener(openFromResponse);
 
     return () => {
       foregroundSub.remove();

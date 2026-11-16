@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useRouter, useSegments } from 'expo-router';
 import { useAuthStore } from '../stores/auth.store';
 import { supabase } from '../config/supabase';
+import { IS_DEMO_MODE } from '../config/demo';
 
 // Hook que centraliza a lógica de redirecionamento baseada em estado de auth.
 // Usado exclusivamente pelo _layout.tsx raiz.
@@ -26,53 +27,57 @@ export function useAuthRedirect() {
   } = useAuthStore();
 
   // Carrega sessão persistida no boot do app
+  // initializeAuth é estável (action do Zustand) — roda uma vez no mount
   useEffect(() => {
-    initializeAuth();
-  }, []);
+    void initializeAuth();
+  }, [initializeAuth]);
 
   // Escuta mudanças de sessão do Supabase SDK em tempo real.
   // IMPORTANTE: usar useAuthStore.getState() dentro do callback para evitar
   // closure stale — isSettingPassword lido do hook seria o valor no momento
   // do mount, não o valor atual.
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        // Ler estado atual em tempo real — evita closure stale
-        const store = useAuthStore.getState();
+    // Sem sessão Supabase no modo demo: o evento inicial (sessão nula) deslogaria o usuário
+    if (IS_DEMO_MODE) return;
 
-        // SIGNED_OUT ou sessão nula: evento terminal — resetar tudo
-        if (event === 'SIGNED_OUT' || !session) {
-          store.setSettingPassword(false);
-          store.clearAuth();
-          return;
-        }
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Ler estado atual em tempo real — evita closure stale
+      const store = useAuthStore.getState();
 
-        // Durante criação de senha: apenas manter token, sem fetchProfile
-        // nem redirect (useEffect de redirect retorna cedo para isSettingPassword)
-        if (store.isSettingPassword) {
-          store.setToken(session.access_token);
-          return;
-        }
+      // SIGNED_OUT ou sessão nula: evento terminal — resetar tudo
+      if (event === 'SIGNED_OUT' || !session) {
+        store.setSettingPassword(false);
+        store.clearAuth();
+        return;
+      }
 
-        // Login com senha: carregar perfil e permitir redirect automático
-        if (event === 'SIGNED_IN') {
-          store.setToken(session.access_token);
-          store.setLoading(true);
-          await store.fetchProfile();
-          store.setLoading(false);
-          return;
-        }
+      // Durante criação de senha: apenas manter token, sem fetchProfile
+      // nem redirect (useEffect de redirect retorna cedo para isSettingPassword)
+      if (store.isSettingPassword) {
+        store.setToken(session.access_token);
+        return;
+      }
 
-        // Token renovado automaticamente pelo SDK: apenas atualizar
-        if (event === 'TOKEN_REFRESHED') {
-          store.setToken(session.access_token);
-          return;
-        }
+      // Login com senha: carregar perfil e permitir redirect automático
+      if (event === 'SIGNED_IN') {
+        store.setToken(session.access_token);
+        store.setLoading(true);
+        await store.fetchProfile();
+        store.setLoading(false);
+        return;
+      }
 
-        // INITIAL_SESSION e outros eventos: ignorar silenciosamente
-        // (initializeAuth já tratou o boot)
-      },
-    );
+      // Token renovado automaticamente pelo SDK: apenas atualizar
+      if (event === 'TOKEN_REFRESHED') {
+        store.setToken(session.access_token);
+        return;
+      }
+
+      // INITIAL_SESSION e outros eventos: ignorar silenciosamente
+      // (initializeAuth já tratou o boot)
+    });
 
     return () => subscription.unsubscribe();
   }, []);
@@ -102,7 +107,14 @@ export function useAuthRedirect() {
     if (inAuthGroup || inOnboarding) {
       router.replace('/(tabs)/home');
     }
-  }, [isAuthenticated, isLoading, isProfileComplete, isSettingPassword, segments]);
+  }, [
+    isAuthenticated,
+    isLoading,
+    isProfileComplete,
+    isSettingPassword,
+    segments,
+    router,
+  ]);
 
   return {
     isLoading,

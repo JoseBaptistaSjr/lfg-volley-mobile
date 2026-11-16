@@ -44,7 +44,8 @@ export function MatchInfo({ match }: MatchInfoProps) {
   };
 
   const handleOpenWhatsApp = () => {
-    if (match.whatsapp_group_url) void Linking.openURL(match.whatsapp_group_url);
+    if (match.whatsapp_group_url)
+      void Linking.openURL(match.whatsapp_group_url);
   };
 
   return (
@@ -61,11 +62,13 @@ export function MatchInfo({ match }: MatchInfoProps) {
         </View>
 
         {showStatusBadge && (
-          <View style={[
-            styles.statusBadge,
-            match.status === MatchStatus.CANCELLED && styles.statusCancelled,
-            match.status === MatchStatus.CONFIRMED && styles.statusConfirmed,
-          ]}>
+          <View
+            style={[
+              styles.statusBadge,
+              match.status === MatchStatus.CANCELLED && styles.statusCancelled,
+              match.status === MatchStatus.CONFIRMED && styles.statusConfirmed,
+            ]}
+          >
             <Text style={styles.statusText}>
               {MATCH_STATUS_LABELS[match.status] ?? match.status}
             </Text>
@@ -296,14 +299,14 @@ const styles = StyleSheet.create({
   whatsappButton: {
     paddingVertical: 14,
     borderRadius: 10,
-    backgroundColor: '#dcfce7',
+    backgroundColor: Colors.successBg,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#86efac',
+    borderColor: Colors.successBorder,
   },
   whatsappButtonText: {
     fontSize: 15,
-    color: '#166534',
+    color: Colors.successText,
     fontWeight: '700',
   },
 });

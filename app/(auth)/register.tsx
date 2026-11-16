@@ -1,7 +1,6 @@
 import { Colors } from '../../src/constants/colors';
 import { useState } from 'react';
 import {
-  View,
   Text,
   TextInput,
   TouchableOpacity,
@@ -54,51 +53,53 @@ export default function RegisterScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior="padding"
-      >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-      <Text style={styles.title}>Criar conta</Text>
-      <Text style={styles.subtitle}>
-        Informe seu email para receber o código de verificação
-      </Text>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.title}>Criar conta</Text>
+          <Text style={styles.subtitle}>
+            Informe seu email para receber o código de verificação
+          </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="seu@email.com"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        autoCorrect={false}
-        editable={!isLoading}
-      />
+          <TextInput
+            style={styles.input}
+            placeholder="seu@email.com"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            editable={!isLoading}
+          />
 
-      <TouchableOpacity
-        style={[styles.button, (!isEmailValid || isLoading) && styles.buttonDisabled]}
-        onPress={handleSendOtp}
-        disabled={!isEmailValid || isLoading}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.buttonText}>Enviar código de verificação</Text>
-        )}
-      </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.button,
+              (!isEmailValid || isLoading) && styles.buttonDisabled,
+            ]}
+            onPress={handleSendOtp}
+            disabled={!isEmailValid || isLoading}
+          >
+            {isLoading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>
+                Enviar código de verificação
+              </Text>
+            )}
+          </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => router.back()}
-        disabled={isLoading}
-      >
-        <Text style={styles.backButtonText}>Voltar para login</Text>
-      </TouchableOpacity>
-      </ScrollView>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => router.back()}
+            disabled={isLoading}
+          >
+            <Text style={styles.backButtonText}>Voltar para login</Text>
+          </TouchableOpacity>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

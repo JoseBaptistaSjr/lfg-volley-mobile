@@ -2,10 +2,7 @@ import { View, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import { IMatchPlayer } from '../../types/match.types';
 import { Colors } from '../../constants/colors';
 import { PaymentStatus } from '../../constants/enums';
-import {
-  getConfirmedPlayers,
-  getWaitlistPlayers,
-} from '../../utils/match';
+import { getConfirmedPlayers, getWaitlistPlayers } from '../../utils/match';
 
 interface PlayerListProps {
   players: IMatchPlayer[];
@@ -45,18 +42,14 @@ function PlayerRow({
   const isWaitlist = player.position !== null;
 
   const handleRemove = () => {
-    Alert.alert(
-      'Remover jogador?',
-      `Remover ${player.user.name} da partida?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Remover',
-          style: 'destructive',
-          onPress: () => onRemove?.(matchId, player.user.id),
-        },
-      ],
-    );
+    Alert.alert('Remover jogador?', `Remover ${player.user.name} da partida?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Remover',
+        style: 'destructive',
+        onPress: () => onRemove?.(matchId, player.user.id),
+      },
+    ]);
   };
 
   return (
@@ -136,9 +129,7 @@ export function PlayerList({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.sectionHeader}>
-        Confirmados ({confirmed.length})
-      </Text>
+      <Text style={styles.sectionHeader}>Confirmados ({confirmed.length})</Text>
       {confirmed.map((p) => (
         <PlayerRow
           key={p.id}
@@ -210,7 +201,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avatarText: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -220,7 +211,7 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
   waitlistBadge: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
@@ -241,21 +232,21 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   paymentPaid: {
-    backgroundColor: '#d1fae5',
+    backgroundColor: Colors.badgeConfirmedBg,
   },
   paymentPending: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
   },
   paymentText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.badgeText,
   },
   iconButton: {
     width: 28,
     height: 28,
     borderRadius: 6,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: Colors.badgeClosedBg,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -264,7 +255,7 @@ const styles = StyleSheet.create({
   },
   iconButtonText: {
     fontSize: 14,
-    color: '#374151',
+    color: Colors.badgeText,
     fontWeight: '700',
   },
 });

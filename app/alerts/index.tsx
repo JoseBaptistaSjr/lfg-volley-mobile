@@ -1,3 +1,4 @@
+import { DEMO_COORDS, IS_DEMO_MODE } from '../../src/config/demo';
 import { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -23,8 +24,15 @@ const RADIUS_OPTIONS = [5, 10, 15, 25, 50].map((km) => ({
 
 // Tela de gerenciamento de alertas "Me Avise".
 export default function AlertsScreen() {
-  const { alerts, isLoading, error, fetchAlerts, createAlert, updateAlert, deleteAlert } =
-    useAlertStore();
+  const {
+    alerts,
+    isLoading,
+    error,
+    fetchAlerts,
+    createAlert,
+    updateAlert,
+    deleteAlert,
+  } = useAlertStore();
 
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedRadius, setSelectedRadius] = useState('10');
@@ -37,19 +45,27 @@ export default function AlertsScreen() {
   const handleCreate = useCallback(async () => {
     setIsCreating(true);
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        RNAlert.alert('Permissão negada', 'Habilite a localização para criar alertas.');
-        return;
+      let coords = DEMO_COORDS;
+
+      if (!IS_DEMO_MODE) {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          RNAlert.alert(
+            'Permissão negada',
+            'Habilite a localização para criar alertas.',
+          );
+          return;
+        }
+
+        const pos = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        coords = pos.coords;
       }
 
-      const pos = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-
       await createAlert({
-        latitude: pos.coords.latitude,
-        longitude: pos.coords.longitude,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
         radius_km: parseInt(selectedRadius, 10),
       });
 
@@ -75,7 +91,9 @@ export default function AlertsScreen() {
   if (error && alerts.length === 0) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorTitle}>Não foi possível carregar seus alertas</Text>
+        <Text style={styles.errorTitle}>
+          Não foi possível carregar seus alertas
+        </Text>
         <Text style={styles.errorMessage}>{error}</Text>
         <TouchableOpacity
           style={styles.retryButton}
@@ -101,7 +119,11 @@ export default function AlertsScreen() {
           disabled={atLimit}
         >
           <Text style={styles.createButtonText}>
-            {atLimit ? 'Limite atingido' : showCreateForm ? 'Cancelar' : '+ Criar Alerta'}
+            {atLimit
+              ? 'Limite atingido'
+              : showCreateForm
+                ? 'Cancelar'
+                : '+ Criar Alerta'}
           </Text>
         </TouchableOpacity>
       </View>
