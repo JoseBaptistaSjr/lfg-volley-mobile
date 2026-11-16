@@ -8,12 +8,14 @@ App mobile de matchmaking para vôlei amador. Conecta jogadores a partidas próx
 
 | Camada        | Tecnologia                           |
 | ------------- | ------------------------------------ |
-| Framework     | React Native (Expo)                  |
+| Framework     | React Native 0.81 (Expo SDK 54)      |
 | Navegação     | Expo Router (file-based routing)     |
 | Estado global | Zustand                              |
 | HTTP client   | Axios (com interceptors)             |
-| Auth          | Supabase Auth (Google/Apple sign-in) |
+| Auth          | Supabase Auth (e-mail + senha, verificação por código). Sessão no SecureStore. Em dev, modo demo |
 | Notificações  | Expo Notifications                   |
+| Testes        | Jest (`jest-expo`) + React Native Testing Library v14 |
+| Build         | EAS (`eas.json`: `preview` → APK, `production` → AAB) |
 
 ## API Backend
 
@@ -41,6 +43,8 @@ O backend é um serviço NestJS separado (outro repositório). Todas as chamadas
 
 **Autenticação**: O frontend autentica via Supabase Auth → recebe JWT → envia em todas as requests ao backend via header `Authorization: Bearer <token>`. O interceptor do axios faz isso automaticamente.
 
+**Modo demo** (`EXPO_PUBLIC_DEMO_MODE=true`, exige a API com `AUTH_MODE=demo`): o login lista os jogadores do seed (`GET /demo/users`) e o token é o id do jogador, guardado no SecureStore. O Supabase não é usado (`useAuthRedirect` não registra o listener) e a localização fica fixa em `DEMO_COORDS` (São Paulo, onde estão as partidas do seed). Toda lógica de demo passa por `IS_DEMO_MODE` em `src/config/demo.ts` — nunca espalhar checagens de env pelas telas.
+
 ## Convenções de Código
 
 - **Idioma do código**: Inglês (variáveis, funções, classes, componentes, props).
@@ -55,39 +59,35 @@ O backend é um serviço NestJS separado (outro repositório). Todas as chamadas
   - Enums: `UPPER_SNAKE_CASE` → `MatchStatus.CONFIRMED` (espelhados do backend)
   - Pastas: `kebab-case` → `my-matches/`, `match-card/`
 - **Commits**: Conventional Commits em português → `feat: adiciona tela de criar partida`.
-- **Testes**: Não obrigatórios na v1 do mobile. Foco em testes no backend.
+- **Testes**: Jest com `jest-expo`, arquivo `*.test.ts(x)` ao lado do arquivo testado (componentes em `src/components/__tests__/`). Obrigatórios para regras de negócio em `src/utils` e para lógica de store; telas e componentes quando houver comportamento a garantir. Na RTL v14, `render` e `fireEvent` são assíncronos — sempre `await`. Fábricas de dados ficam em `src/test/factories.ts`.
+- **Antes de commitar**: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test` e, se mexeu em dependências, `npm run doctor`. O CI roda tudo isso.
 
 ## Estrutura de Pastas
 
 ```
+app/                       # Expo Router (file-based routing), na raiz do repositório
+├── (auth)/                # login, register, verify, create-password, forgot-password
+├── (tabs)/                # home, my-matches, profile (bottom tabs)
+├── match/                 # create.tsx, [id].tsx
+├── alerts/                # Alertas "Me avise"
+├── profile/edit.tsx
+├── onboarding.tsx
+└── _layout.tsx
 src/
-├── app/                   # Expo Router (file-based routing)
-│   ├── (auth)/            # Telas de login/onboarding
-│   │   └── login.tsx
-│   ├── (tabs)/            # Telas principais com bottom tabs
-│   │   ├── home/          # Lista de partidas (tela principal)
-│   │   │   └── index.tsx
-│   │   ├── my-matches/    # Minhas partidas (organizadas + participando)
-│   │   │   └── index.tsx
-│   │   ├── profile/       # Perfil do jogador
-│   │   │   └── index.tsx
-│   │   └── _layout.tsx
-│   ├── match/             # Telas de detalhe/criação de partida
-│   │   ├── create.tsx
-│   │   └── [id].tsx
-│   └── _layout.tsx
-├── components/            # Componentes reutilizáveis
-│   ├── ui/                # Botões, inputs, cards genéricos
-│   └── match/             # Componentes específicos de partida
-├── hooks/                 # Custom hooks
-├── services/              # Chamadas à API (axios)
-│   └── api.ts             # Instância axios com base URL e interceptor de auth
-├── stores/                # Estado global (Zustand)
-│   └── auth.store.ts      # Token, user, isAuthenticated
-├── types/                 # Tipos TypeScript e interfaces
-├── utils/                 # Funções utilitárias
-└── constants/             # Cores, config, enums espelhados
-    └── api.ts             # BASE_URL e constantes da API
+├── components/
+│   ├── ui/                # Compartilhados: FormField, ChipSelect, EmptyState, LoadingButton
+│   ├── match/             # Componentes de partida
+│   ├── alert/
+│   ├── auth/              # DemoLogin
+│   └── providers/         # Registro de push e tratamento de notificações
+├── config/                # Client Supabase, ChunkedSecureStore, demo.ts
+├── constants/             # Colors (paleta única), enums espelhados, labels, api.ts
+├── hooks/                 # useAuthRedirect, useCurrentLocation
+├── services/              # Um service por domínio; api.ts = instância axios
+├── stores/                # Uma store Zustand por domínio
+├── test/                  # Fábricas para os testes
+├── types/
+└── utils/                 # Regras de negócio puras e testadas
 ```
 
 ## Enums Espelhados do Backend
@@ -154,6 +154,9 @@ export enum PlayerPosition {
 - Stores são funções simples com `create()` do Zustand — sem middleware na v1.
 - Não usar persist middleware na v1 (token de auth é gerenciado pelo Supabase SDK).
 - Actions dentro da store, não em arquivos separados.
+- **Um indicador de carregamento por contexto**, nunca um `isLoading` genérico. Na `match.store`: `isLoadingList`, `isRefreshingList`, `isLoadingMore`, `isLoadingDetail`, `isRefreshingDetail`, `isMutating`. Uma ação não pode acionar o spinner de outra tela.
+- **Descartar respostas atrasadas**: toda busca que pode ser disparada de novo antes de terminar (troca de filtro, troca de partida no detalhe) confere se ainda é a requisição mais recente antes de gravar no estado — ver `activeDetailId` na `match.store`.
+- Regras de negócio (quem pode entrar, sair, avaliar; validação de formulário; `parseMoney`) ficam em `src/utils` como funções puras. Telas e stores chamam essas funções, não reimplementam a regra.
 
 ## Convenções de Services (Axios)
 
@@ -168,19 +171,34 @@ export enum PlayerPosition {
 
 | #  | Etapa                        | Status | Critério de Pronto                                                              |
 | -- | ---------------------------- | ------ | ------------------------------------------------------------------------------- |
-| 01 | Setup dos repositórios       | 🔲     | Repos backend (NestJS) e mobile (Expo) criados, TypeORM configurado, Supabase conectado |
-| 02 | Auth (Supabase)              | 🔲     | Login Google/Apple funcional, guard de auth protegendo rotas, token validado    |
-| 03 | Módulo Users                 | 🔲     | CRUD de perfil, endpoint GET /users/me, atualização de posições e nível         |
-| 04 | Módulo Matches (CRUD)        | 🔲     | Criar, listar, detalhar, cancelar partida. Filtro por raio (PostGIS)           |
-| 05 | Módulo Match Players         | 🔲     | Entrar/sair de partida, waitlist automática, transição de status                |
-| 06 | Gestão do Organizador        | 🔲     | Checklist de pagamento, remover jogador, chamar da waitlist                     |
-| 07 | Módulo Ratings               | 🔲     | Avaliação pós-partida com janela de 24h, avaliações cegas, cálculo de score    |
-| 08 | Cancelamento e No-show       | 🔲     | Regra de prazo, contador de furos, badge "Costuma cancelar"                    |
-| 09 | Módulo Notifications         | 🔲     | Push via Expo: falta jogador, partida confirmada, vaga aberta, alerta regional |
-| 10 | Módulo Alerts (Me Avise)     | 🔲     | CRUD de alertas por raio, trigger ao criar partida em área coberta             |
-| 11 | Telas Mobile (Expo)          | 🔲     | Home, criar partida, detalhe, minhas partidas, perfil, login                   |
-| 12 | Integração e Testes E2E      | 🔲     | Fluxo completo funcional: criar → entrar → jogar → avaliar                    |
-| 13 | Polish e Deploy              | 🔲     | App publicável, backend no Render, banco no Supabase, push funcionando         |
+| 01 | Setup dos repositórios       | ✅     | Repos backend (NestJS) e mobile (Expo) criados, TypeORM configurado, Supabase conectado |
+| 02 | Auth (Supabase)              | ✅     | Login por e-mail e senha com verificação por código, guard de auth protegendo rotas, token validado |
+| 03 | Módulo Users                 | ✅     | CRUD de perfil, endpoint GET /users/me, atualização de posições e nível         |
+| 04 | Módulo Matches (CRUD)        | ✅     | Criar, listar, detalhar, cancelar partida. Filtro por raio (PostGIS)           |
+| 05 | Módulo Match Players         | ✅     | Entrar/sair de partida, waitlist automática, transição de status                |
+| 06 | Gestão do Organizador        | ✅     | Checklist de pagamento, remover jogador, chamar da waitlist                     |
+| 07 | Módulo Ratings               | ✅     | Avaliação pós-partida com janela de 24h, avaliações cegas, cálculo de score    |
+| 08 | Cancelamento e No-show       | ✅     | Regra de prazo, contador de furos, badge "Costuma cancelar"                    |
+| 09 | Módulo Notifications         | ✅     | Push via Expo: falta jogador, partida confirmada, vaga aberta, alerta regional |
+| 10 | Módulo Alerts (Me Avise)     | ✅     | CRUD de alertas por raio, trigger ao criar partida em área coberta             |
+| 11 | Telas Mobile (Expo)          | ✅     | Home, criar partida, detalhe, minhas partidas, perfil, login                   |
+| 12 | Integração e Testes E2E      | ✅     | Fluxo completo funcional: criar → entrar → jogar → avaliar                    |
+| 13 | Polish e Deploy              | 🟡     | App publicável, backend no Render, banco no Supabase, push funcionando         |
+
+> **Etapa 13**: o polish foi feito em fases (correções, qualidade e testes, READMEs, modo demo local). Falta o deploy: Firebase/FCM e o APK pelo EAS (guia em `docs/build-and-push.md`).
+
+## Rodando localmente
+
+```bash
+# No backend: banco + API em modo demo, com seed
+docker compose up --build
+
+# Aqui
+cp .env.example .env     # modo demo já ligado
+npx expo start
+```
+
+`EXPO_PUBLIC_API_URL`: `http://localhost:3000/api/v1` no simulador iOS, `http://10.0.2.2:3000/api/v1` no emulador Android, IP da máquina na rede no celular físico. Push remoto não funciona no Expo Go (SDK 53+); exige build do EAS.
 
 ## Regras para Claude Code
 
@@ -197,7 +215,8 @@ export enum PlayerPosition {
 O Claude Code NUNCA deve:
 - Criar ou modificar arquivos `.env` (apenas `.env.example` se necessário).
 - Usar `any` como tipo no TypeScript (exceto em casos extremos documentados com `// eslint-disable`).
-- Usar `localStorage` ou `AsyncStorage` diretamente — gerenciar estado via Zustand stores.
+- Usar `localStorage` ou `AsyncStorage` diretamente — gerenciar estado via Zustand stores. Dado sensível persistido (sessão, token) vai para o SecureStore; valores que podem passar de 2 KB, como a sessão do Supabase, usam o `ChunkedSecureStore`.
+- Usar cor literal (`'#fff'`, `'red'`) — toda cor vem de `Colors` em `src/constants/colors.ts`. Única exceção hoje: `shadowColor: '#000'` nas sombras.
 - Fazer chamadas HTTP fora dos services — componentes e hooks chamam services, nunca axios diretamente.
 - Gerenciar estado dentro de services — services retornam dados, stores gerenciam estado.
 - Fazer push, merge, rebase ou qualquer operação git remota.
