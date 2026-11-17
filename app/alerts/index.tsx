@@ -172,7 +172,7 @@ export default function AlertsScreen() {
             title="Nenhum alerta criado"
             message="Crie um alerta para ser notificado quando houver partidas perto de você."
           />
-        ) : null
+        ) : undefined
       }
       contentContainerStyle={
         alerts.length === 0 ? styles.emptyList : styles.list

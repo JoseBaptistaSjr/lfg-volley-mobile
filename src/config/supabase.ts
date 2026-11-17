@@ -12,7 +12,8 @@ const supabaseAnonKey = IS_DEMO_MODE
 
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(
-    'EXPO_PUBLIC_SUPABASE_URL e EXPO_PUBLIC_SUPABASE_ANON_KEY são obrigatórias',
+    'EXPO_PUBLIC_SUPABASE_URL e EXPO_PUBLIC_SUPABASE_ANON_KEY são obrigatórias. ' +
+      'Para rodar sem Supabase: cp .env.example .env (modo demo) e reinicie o Expo.',
   );
 }
 

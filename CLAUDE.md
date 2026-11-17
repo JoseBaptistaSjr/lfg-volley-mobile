@@ -8,7 +8,7 @@ App mobile de matchmaking para vôlei amador. Conecta jogadores a partidas próx
 
 | Camada        | Tecnologia                           |
 | ------------- | ------------------------------------ |
-| Framework     | React Native 0.81 (Expo SDK 54)      |
+| Framework     | React Native 0.88 (Expo SDK 58)      |
 | Navegação     | Expo Router (file-based routing)     |
 | Estado global | Zustand                              |
 | HTTP client   | Axios (com interceptors)             |
