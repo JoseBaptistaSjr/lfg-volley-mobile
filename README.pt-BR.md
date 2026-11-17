@@ -14,14 +14,15 @@
 
 > ⚙️ API: [lfg-volley-backend](https://github.com/JoseBaptistaSjr/lfg-volley-backend)
 
-<!--
-  Screenshots: adicione as imagens em docs/screenshots/ e descomente este bloco.
-  <p align="center">
-    <img src="docs/screenshots/home.png" width="220" alt="Home" />
-    <img src="docs/screenshots/match.png" width="220" alt="Detalhe da partida" />
-    <img src="docs/screenshots/create.png" width="220" alt="Criar partida" />
-  </p>
--->
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="160" alt="Home: partidas próximas com filtros de nível e raio" />
+  <img src="docs/screenshots/match.jpg" width="160" alt="Detalhe da partida com chave Pix, grupo de WhatsApp e jogadores" />
+  <img src="docs/screenshots/create.jpg" width="160" alt="Formulário de criar partida" />
+  <img src="docs/screenshots/my-matches.jpg" width="160" alt="Minhas partidas: organizadas e participando" />
+  <img src="docs/screenshots/profile.jpg" width="160" alt="Perfil do jogador com estatísticas" />
+</p>
+
+<p align="center"><sub>Rodando em modo demo no Android (Expo Go)</sub></p>
 
 ---
 

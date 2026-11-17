@@ -8,6 +8,7 @@ import {
 } from '../../constants/labels';
 import { Colors } from '../../constants/colors';
 import { formatMatchDate } from '../../utils/date';
+import { formatCost } from '../../utils/match';
 
 interface MatchCardProps {
   match: IMatch;
@@ -22,9 +23,7 @@ export function MatchCard({ match, onPress }: MatchCardProps) {
   const level = match.level_filter
     ? LEVEL_LABELS[match.level_filter]
     : 'Todos os níveis';
-  const cost = match.cost_per_player
-    ? `R$ ${match.cost_per_player.toFixed(2)}`
-    : 'Gratuita';
+  const cost = formatCost(match.cost_per_player);
   const isFull = match.confirmed_count >= match.max_players;
   const showStatusBadge = match.status !== MatchStatus.OPEN;
 

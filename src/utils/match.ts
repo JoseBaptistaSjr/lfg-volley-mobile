@@ -1,6 +1,16 @@
 import { IMatch, IMatchPlayer } from '../types/match.types';
 import { MatchPlayerStatus, MatchStatus } from '../constants/enums';
 
+// Custo por jogador no formato brasileiro: 15.5 → "R$ 15,50"; null ou 0 → "Gratuita".
+// Montado à mão em vez de Intl.NumberFormat de moeda, cuja saída (espaço comum ou
+// não separável) varia entre Hermes e Node.
+export function formatCost(cost: number | null | undefined): string {
+  if (!cost) return 'Gratuita';
+  const [int, cents] = cost.toFixed(2).split('.');
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `R$ ${grouped},${cents}`;
+}
+
 // Verifica se a partida já aconteceu (scheduled_at no passado).
 export function isMatchPast(match: IMatch): boolean {
   return new Date(match.scheduled_at) < new Date();
