@@ -1,6 +1,7 @@
 import {
   canRateMatch,
   describeJoinResult,
+  formatCost,
   getActivePlayerInMatch,
   getWaitlistPlayers,
   isLeavePenalized,
@@ -109,5 +110,21 @@ describe('regras de partida', () => {
     expect(
       isMatchPast(makeMatch({ scheduled_at: '2999-01-01T00:00:00Z' })),
     ).toBe(false);
+  });
+});
+
+describe('formatCost', () => {
+  it('usa vírgula nos centavos e o prefixo R$', () => {
+    expect(formatCost(15)).toBe('R$ 15,00');
+    expect(formatCost(15.5)).toBe('R$ 15,50');
+  });
+
+  it('separa milhares com ponto', () => {
+    expect(formatCost(1234.5)).toBe('R$ 1.234,50');
+  });
+
+  it('trata null e zero como gratuita', () => {
+    expect(formatCost(null)).toBe('Gratuita');
+    expect(formatCost(0)).toBe('Gratuita');
   });
 });
