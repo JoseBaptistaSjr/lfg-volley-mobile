@@ -5,13 +5,8 @@
     "scheme": "falta1",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/F1ICON.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/F1ICON.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#1C3461"
-    },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.josebaptista.falta1"
@@ -19,8 +14,8 @@
     "android": {
       "package": "com.josebaptista.falta1",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/F1ICON.png",
-        "backgroundColor": "#1C3461"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#153350"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -29,14 +24,23 @@
       ]
     },
     "web": {
-      "favicon": "./assets/F1ICON.png"
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-secure-store",
       "expo-web-browser",
       "expo-location",
       "expo-notifications",
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1C3461"
+        }
+      ]
     ],
     "extra": {
       "router": {},
