@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -22,19 +22,28 @@ export function DemoLogin() {
   const [users, setUsers] = useState<IDemoUser[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setError(null);
-    setUsers(null);
-    try {
-      setUsers(await listDemoUsers());
-    } catch (e) {
-      setError(extractApiError(e, 'Erro ao buscar os jogadores'));
-    }
-  }, []);
+  // Incrementar refaz a busca (botão "Tentar novamente")
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    listDemoUsers()
+      .then((list) => {
+        if (active) setUsers(list);
+      })
+      .catch((e: unknown) => {
+        if (active) setError(extractApiError(e, 'Erro ao buscar os jogadores'));
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+
+  const retry = () => {
+    setError(null);
+    setUsers(null);
+    setAttempt((n) => n + 1);
+  };
 
   if (error) {
     return (
@@ -43,7 +52,7 @@ export function DemoLogin() {
         title="API de demonstração indisponível"
         message={`${error}\n\nConfira se a API está rodando em ${BASE_URL}`}
         actionLabel="Tentar novamente"
-        onAction={() => void load()}
+        onAction={retry}
       />
     );
   }

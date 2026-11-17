@@ -161,7 +161,7 @@ export default function HomeScreen() {
         ListFooterComponent={
           isLoadingMore || (isLoadingList && matches.length > 0) ? (
             <ActivityIndicator style={styles.footerLoader} />
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={
           isLoadingList ? (

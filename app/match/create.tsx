@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,7 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { useHeaderHeight } from '@react-navigation/elements';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import { Colors } from '../../src/constants/colors';
@@ -43,6 +43,29 @@ const LEVEL_OPTIONS = [
   ...Object.entries(LEVEL_LABELS).map(([value, label]) => ({ label, value })),
 ];
 
+type Coords = { latitude: number; longitude: number };
+
+// Pede permissão e lê a posição atual. Avisa o usuário e devolve null se falhar.
+async function readCurrentLocation(): Promise<Coords | null> {
+  try {
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert(
+        'Permissão negada',
+        'Habilite a localização nas configurações ou tente novamente.',
+      );
+      return null;
+    }
+    const pos = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.Balanced,
+    });
+    return { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+  } catch {
+    Alert.alert('Erro', 'Não foi possível obter sua localização.');
+    return null;
+  }
+}
+
 // Tela de criação de partida.
 // Validação e montagem do payload ficam em utils/match-form (testadas).
 // Subcomponentes extraídos: LocationFields, DateTimeFields.
@@ -50,8 +73,18 @@ export default function CreateMatchScreen() {
   const router = useRouter();
   const headerHeight = useHeaderHeight();
   const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
-  const [form, setForm] = useState<MatchFormValues>(() => initialMatchForm());
+  // Fora do modo demo, a localização é buscada no mount: começa carregando
+  const [isLoadingLocation, setIsLoadingLocation] = useState(!IS_DEMO_MODE);
+  const [form, setForm] = useState<MatchFormValues>(() => {
+    const initial = initialMatchForm();
+    return IS_DEMO_MODE
+      ? {
+          ...initial,
+          latitude: String(DEMO_COORDS.latitude),
+          longitude: String(DEMO_COORDS.longitude),
+        }
+      : initial;
+  });
 
   // Setter por campo: field('title') devolve o onChange do campo
   const field =
@@ -59,45 +92,47 @@ export default function CreateMatchScreen() {
     (value: MatchFormValues[K]) =>
       setForm((prev) => ({ ...prev, [key]: value }));
 
-  const obtainLocation = useCallback(async () => {
+  const applyCoords = (coords: Coords | null) => {
+    if (!coords) return;
+    setForm((prev) => ({
+      ...prev,
+      latitude: String(coords.latitude),
+      longitude: String(coords.longitude),
+    }));
+  };
+
+  // Botão "usar localização atual"
+  const obtainLocation = () => {
     if (IS_DEMO_MODE) {
-      setForm((prev) => ({
-        ...prev,
-        latitude: String(DEMO_COORDS.latitude),
-        longitude: String(DEMO_COORDS.longitude),
-      }));
+      applyCoords(DEMO_COORDS);
       return;
     }
-
     setIsLoadingLocation(true);
-    try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert(
-          'Permissão negada',
-          'Habilite a localização nas configurações ou tente novamente.',
-        );
-        return;
-      }
-      const pos = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-      setForm((prev) => ({
-        ...prev,
-        latitude: String(pos.coords.latitude),
-        longitude: String(pos.coords.longitude),
-      }));
-    } catch {
-      Alert.alert('Erro', 'Não foi possível obter sua localização.');
-    } finally {
-      setIsLoadingLocation(false);
-    }
-  }, []);
+    void readCurrentLocation()
+      .then(applyCoords)
+      .finally(() => setIsLoadingLocation(false));
+  };
 
-  // Preencher localização automaticamente no mount
+  // Preencher localização automaticamente no mount (estado só muda no callback)
   useEffect(() => {
-    void obtainLocation();
-  }, [obtainLocation]);
+    if (IS_DEMO_MODE) return;
+    let active = true;
+    void readCurrentLocation()
+      .then((coords) => {
+        if (!active || !coords) return;
+        setForm((prev) => ({
+          ...prev,
+          latitude: String(coords.latitude),
+          longitude: String(coords.longitude),
+        }));
+      })
+      .finally(() => {
+        if (active) setIsLoadingLocation(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Ao escolher a modalidade, sugere mínimo da modalidade e 2 reservas
   const handleModalityChange = (value: string) => {
@@ -165,7 +200,7 @@ export default function CreateMatchScreen() {
           onChangeLocationName={field('locationName')}
           onChangeLocationAddress={field('locationAddress')}
           onChangeLocationUrl={field('locationUrl')}
-          onUseCurrentLocation={() => void obtainLocation()}
+          onUseCurrentLocation={obtainLocation}
           disabled={isLoading}
         />
 

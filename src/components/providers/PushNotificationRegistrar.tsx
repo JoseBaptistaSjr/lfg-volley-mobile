@@ -29,6 +29,9 @@ async function registerPushToken() {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
         name: 'Notificações',
+        // O enum existe (re-exportado em expo-notifications/build/index.js), mas o
+        // eslint-plugin-import não consegue ler o arquivo de origem no SDK 58
+        // eslint-disable-next-line import/namespace
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
       });

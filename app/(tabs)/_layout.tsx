@@ -2,6 +2,11 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../src/constants/colors';
 
+// A tab bar entrega ColorValue (pode ser número processado no RN 0.88), mas o
+// Ionicons só aceita string. As cores da paleta são sempre strings.
+const iconColor = (color: unknown) =>
+  typeof color === 'string' ? color : undefined;
+
 // Layout das tabs principais com ícones Ionicons e paleta Falta 1.
 export default function TabsLayout() {
   return (
@@ -28,7 +33,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'home' : 'home-outline'}
               size={size}
-              color={color}
+              color={iconColor(color)}
             />
           ),
         }}
@@ -41,7 +46,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'calendar' : 'calendar-outline'}
               size={size}
-              color={color}
+              color={iconColor(color)}
             />
           ),
         }}
@@ -54,7 +59,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'person' : 'person-outline'}
               size={size}
-              color={color}
+              color={iconColor(color)}
             />
           ),
         }}

@@ -1,8 +1,8 @@
 # Falta 1 — Mobile
 
 [![CI](https://github.com/JoseBaptistaSjr/lfg-volley-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseBaptistaSjr/lfg-volley-mobile/actions/workflows/ci.yml)
-![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
+![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -78,7 +78,7 @@ flowchart LR
 
 ## Tech stack
 
-Expo SDK 54 · React Native 0.81 (New Architecture) · TypeScript · Expo Router · Zustand · Axios · Supabase Auth · Expo Notifications · Expo Location · Jest (`jest-expo`) + React Native Testing Library · ESLint + Prettier
+Expo SDK 58 · React Native 0.88 (New Architecture) · TypeScript · Expo Router · Zustand · Axios · Supabase Auth · Expo Notifications · Expo Location · Jest (`jest-expo`) + React Native Testing Library · ESLint + Prettier
 
 ---
 
