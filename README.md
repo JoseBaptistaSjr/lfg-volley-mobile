@@ -161,7 +161,6 @@ src/
 This app was built with [Claude Code](https://claude.com/claude-code), working from a written spec and under human direction:
 
 - **[`CLAUDE.md`](CLAUDE.md)** is the operational spec: conventions, folder structure, state and service rules, the API contract, a roadmap with acceptance criteria and explicit guardrails (no `any`, no HTTP calls outside services, no components over 200 lines).
-- **[`PROMPTS.md`](PROMPTS.md)** keeps the structured prompts used for each stage. Each one has the same sections: context, goal, constraints (git, line limits, platform-specific behaviour, things _not_ to remove), expected output and acceptance criteria. The prompts were drafted and then self-reviewed for ambiguity before execution.
 - **Decisions are recorded first**, in [`docs/technical-decisions.md`](docs/technical-decisions.md) (Portuguese).
 - **One stage per branch and pull request**, reviewed and merged by a human.
 
