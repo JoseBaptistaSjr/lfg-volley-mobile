@@ -161,7 +161,6 @@ src/
 O app foi construído com o [Claude Code](https://claude.com/claude-code), a partir de uma especificação escrita e sob direção humana:
 
 - **[`CLAUDE.md`](CLAUDE.md)** é a especificação operacional: convenções, estrutura de pastas, regras de estado e de services, o contrato da API, um roadmap com critério de pronto e travas explícitas (sem `any`, sem HTTP fora dos services, sem componentes com mais de 200 linhas).
-- **[`PROMPTS.md`](PROMPTS.md)** guarda os prompts estruturados usados em cada etapa. Todos seguem as mesmas seções: contexto, objetivo, restrições (git, limite de linhas, comportamento por plataforma, o que _não_ remover), resultado esperado e critério de pronto. Cada prompt foi escrito e depois revisado em busca de ambiguidades antes da execução.
 - **As decisões são registradas antes**, em [`docs/technical-decisions.md`](docs/technical-decisions.md).
 - **Uma etapa por branch e pull request**, revisada e mergeada por um humano.
 
